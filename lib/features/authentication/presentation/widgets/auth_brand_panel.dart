@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:progres_proyek_rab/app/theme/app_theme.dart';
-import 'package:progres_proyek_rab/core/constants/app_constants.dart';
+import 'package:progres_proyek_rab/features/dashboard/presentation/widgets/dashboard_sidebar.dart';
 
 /// Panel branding kiri untuk halaman autentikasi (dan header ringkas di mobile).
 class AuthBrandPanel extends StatelessWidget {
@@ -141,7 +141,7 @@ class _BrandHeader extends StatelessWidget {
         const SizedBox(
           width: 36,
           height: 36,
-          child: CustomPaint(painter: _BangunTrackLogoPainter()),
+          child: CustomPaint(painter: BangunTrackLogoPainter()),
         ),
         const SizedBox(width: 10),
         Column(
@@ -199,85 +199,6 @@ class _AuthGridPainter extends CustomPainter {
     for (double y = 0; y <= size.height; y += step) {
       canvas.drawLine(Offset(0, y), Offset(size.width, y), paint);
     }
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
-}
-
-class _BangunTrackLogoPainter extends CustomPainter {
-  const _BangunTrackLogoPainter();
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final w = size.width;
-    final h = size.height;
-
-    final housePath = Path()
-      ..moveTo(w * 0.50, h * 0.08)
-      ..lineTo(w * 0.94, h * 0.42)
-      ..lineTo(w * 0.86, h * 0.42)
-      ..lineTo(w * 0.86, h * 0.90)
-      ..quadraticBezierTo(w * 0.86, h * 0.94, w * 0.80, h * 0.94)
-      ..lineTo(w * 0.20, h * 0.94)
-      ..quadraticBezierTo(w * 0.14, h * 0.94, w * 0.14, h * 0.90)
-      ..lineTo(w * 0.14, h * 0.42)
-      ..lineTo(w * 0.06, h * 0.42)
-      ..close();
-
-    final fillPaint = Paint()
-      ..color = AppTheme.brandAccent
-      ..style = PaintingStyle.fill;
-    canvas.drawPath(housePath, fillPaint);
-
-    final barPaint = Paint()
-      ..color = AppTheme.brandDark
-      ..style = PaintingStyle.fill;
-
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(
-        Rect.fromLTWH(w * 0.27, h * 0.66, w * 0.10, h * 0.18),
-        const Radius.circular(1.5),
-      ),
-      barPaint,
-    );
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(
-        Rect.fromLTWH(w * 0.44, h * 0.56, w * 0.10, h * 0.28),
-        const Radius.circular(1.5),
-      ),
-      barPaint,
-    );
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(
-        Rect.fromLTWH(w * 0.61, h * 0.45, w * 0.10, h * 0.39),
-        const Radius.circular(1.5),
-      ),
-      barPaint,
-    );
-
-    final arrowPaint = Paint()
-      ..color = Colors.white
-      ..strokeWidth = w * 0.085
-      ..strokeCap = StrokeCap.round
-      ..strokeJoin = StrokeJoin.round
-      ..style = PaintingStyle.stroke;
-
-    final arrowPath = Path()
-      ..moveTo(w * 0.22, h * 0.78)
-      ..lineTo(w * 0.52, h * 0.55)
-      ..lineTo(w * 0.64, h * 0.62)
-      ..lineTo(w * 0.88, h * 0.33);
-    canvas.drawPath(arrowPath, arrowPaint);
-
-    final headPath = Path()
-      ..moveTo(w * 0.74, h * 0.33)
-      ..lineTo(w * 0.89, h * 0.32)
-      ..lineTo(w * 0.88, h * 0.47);
-    canvas.drawPath(headPath, arrowPaint);
-
-    // Pastikan nama aplikasi tetap konsisten untuk semantic tree bila perlu.
-    assert(AppConstants.appName == 'BangunTrack');
   }
 
   @override

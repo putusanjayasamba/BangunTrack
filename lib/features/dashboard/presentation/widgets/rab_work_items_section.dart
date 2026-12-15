@@ -26,15 +26,9 @@ class RabWorkItemsSection extends StatelessWidget {
       width: double.infinity,
       decoration: BoxDecoration(
         color: AppTheme.cardBackground,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFFE6E9E2)),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x060F241C),
-            blurRadius: 12,
-            offset: Offset(0, 4),
-          ),
-        ],
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: const Color(0xFFE7EBE4)),
+        boxShadow: AppTheme.softShadow,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -272,8 +266,9 @@ class _MobileRabList extends StatelessWidget {
       children: items.asMap().entries.map((entry) {
         final isLast = entry.key == items.length - 1;
         final item = entry.value;
+        final progress = (item.progressPercent / 100).clamp(0.0, 1.0);
         return Container(
-          padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
           decoration: BoxDecoration(
             border: Border(
               top: const BorderSide(color: Color(0xFFEEF0EB)),
@@ -286,36 +281,55 @@ class _MobileRabList extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Expanded(
                     child: Text(
                       item.name,
                       style: const TextStyle(
-                        fontSize: 14.5,
+                        fontSize: 15,
                         fontWeight: FontWeight.w700,
                         color: AppTheme.textPrimary,
+                        height: 1.25,
                       ),
                     ),
                   ),
-                  Text(
-                    '${item.progressPercent.round()}%',
-                    style: const TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w700,
-                      color: AppTheme.primaryGreen,
+                  const SizedBox(width: 10),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFEEF5F1),
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                    child: Text(
+                      '${item.progressPercent.round()}%',
+                      style: const TextStyle(
+                        fontSize: 11.5,
+                        fontWeight: FontWeight.w800,
+                        color: AppTheme.primaryGreen,
+                      ),
                     ),
                   ),
                 ],
               ),
               const SizedBox(height: 10),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(999),
+                child: LinearProgressIndicator(
+                  value: progress,
+                  minHeight: 7,
+                  backgroundColor: const Color(0xFFE8ECE6),
+                  valueColor: const AlwaysStoppedAnimation<Color>(AppTheme.primaryGreen),
+                ),
+              ),
+              const SizedBox(height: 14),
               Wrap(
                 spacing: 16,
-                runSpacing: 8,
+                runSpacing: 10,
                 children: [
                   _MobileMetric(
                     label: 'Volume',
-                    value:
-                        '${CurrencyFormatter.formatQuantity(item.volume)} ${item.unit}',
+                    value: '${CurrencyFormatter.formatQuantity(item.volume)} ${item.unit}',
                   ),
                   _MobileMetric(
                     label: 'Harga Satuan',
@@ -326,50 +340,53 @@ class _MobileRabList extends StatelessWidget {
                     value: CurrencyFormatter.formatIdr(item.rabValue),
                   ),
                   _MobileMetric(
-                    label: 'Bobot',
-                    value: '${item.weightPercent.round()}%',
-                  ),
-                  _MobileMetric(
                     label: 'Realisasi',
                     value: CurrencyFormatter.formatIdr(item.realizationAmount),
                     highlightWarning: item.isOverBudget,
                   ),
                 ],
               ),
-              const SizedBox(height: 12),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                crossAxisAlignment: WrapCrossAlignment.center,
+              const SizedBox(height: 14),
+              Row(
                 children: [
-                  _TableActionPill(
-                    label: 'Edit',
-                    onTap: () => onEdit(item),
-                  ),
-                  _TableActionPill(
-                    label: 'Update Progres',
-                    onTap: () => onUpdateProgress(item),
-                  ),
-                  _TableActionPill(
-                    label: 'Foto (${item.photoCount})',
-                    onTap: () => onShowPhotos(item),
-                  ),
-                  TextButton(
-                    onPressed: () => onDelete(item),
-                    style: TextButton.styleFrom(
-                      foregroundColor: AppTheme.errorColor,
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 8,
-                        vertical: 6,
-                      ),
-                      minimumSize: Size.zero,
-                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  Expanded(
+                    child: _MobileActionButton(
+                      icon: Icons.edit_outlined,
+                      label: 'Edit',
+                      onTap: () => onEdit(item),
                     ),
-                    child: const Text(
-                      'Hapus',
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w600,
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: _MobileActionButton(
+                      icon: Icons.trending_up_rounded,
+                      label: 'Progres',
+                      onTap: () => onUpdateProgress(item),
+                      primary: true,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 8),
+              Row(
+                children: [
+                  Expanded(
+                    child: _MobileActionButton(
+                      icon: Icons.photo_camera_outlined,
+                      label: 'Foto (${item.photoCount})',
+                      onTap: () => onShowPhotos(item),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  SizedBox(
+                    height: 42,
+                    child: TextButton.icon(
+                      onPressed: () => onDelete(item),
+                      icon: const Icon(Icons.delete_outline_rounded, size: 18),
+                      label: const Text('Hapus'),
+                      style: TextButton.styleFrom(
+                        foregroundColor: AppTheme.errorColor,
+                        padding: const EdgeInsets.symmetric(horizontal: 10),
                       ),
                     ),
                   ),
@@ -379,6 +396,54 @@ class _MobileRabList extends StatelessWidget {
           ),
         );
       }).toList(),
+    );
+  }
+}
+
+class _MobileActionButton extends StatelessWidget {
+  const _MobileActionButton({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+    this.primary = false,
+  });
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+  final bool primary;
+
+  @override
+  Widget build(BuildContext context) {
+    final bg = primary ? AppTheme.primaryGreen : const Color(0xFFF1F5F1);
+    final fg = primary ? Colors.white : AppTheme.textPrimary;
+    return SizedBox(
+      height: 42,
+      child: Material(
+        color: bg,
+        borderRadius: BorderRadius.circular(12),
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(12),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 10),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(icon, size: 17, color: fg),
+                const SizedBox(width: 6),
+                Flexible(
+                  child: Text(
+                    label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: fg),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
     );
   }
 }
@@ -397,7 +462,7 @@ class _MobileMetric extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      width: 136,
+      width: 145,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

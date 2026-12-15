@@ -42,7 +42,7 @@ class DashboardSidebar extends StatelessWidget {
         (user.fullName != null && user.fullName!.trim().isNotEmpty)
             ? user.fullName!.trim()
             : user.email;
-    final initials = _buildInitials(displayName);
+    final initials = buildUserInitials(displayName);
 
     return Container(
       width: 224,
@@ -53,7 +53,7 @@ class DashboardSidebar extends StatelessWidget {
           children: [
             const Padding(
               padding: EdgeInsets.fromLTRB(18, 20, 18, 18),
-              child: _SidebarBrandHeader(),
+              child: BangunTrackBrandHeader(),
             ),
             const Divider(height: 1, thickness: 1, color: _sidebarDivider),
             const Padding(
@@ -198,7 +198,7 @@ class DashboardSidebar extends StatelessWidget {
     );
   }
 
-  static String _buildInitials(String text) {
+  static String buildUserInitials(String text) {
     final parts = text
         .trim()
         .split(RegExp(r'\s+'))
@@ -206,39 +206,52 @@ class DashboardSidebar extends StatelessWidget {
         .toList();
     if (parts.isEmpty) return 'BT';
     if (parts.length == 1) {
-      return parts.first.substring(0, parts.first.length >= 2 ? 2 : 1).toUpperCase();
+      return parts.first
+          .substring(0, parts.first.length >= 2 ? 2 : 1)
+          .toUpperCase();
     }
     return '${parts.first[0]}${parts[1][0]}'.toUpperCase();
   }
 }
 
-class _SidebarBrandHeader extends StatelessWidget {
-  const _SidebarBrandHeader();
+/// Header logo dan nama aplikasi BangunTrack untuk sidebar dan navbar mobile.
+class BangunTrackBrandHeader extends StatelessWidget {
+  const BangunTrackBrandHeader({
+    super.key,
+    this.compact = false,
+  });
+
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {
+    final iconSize = compact ? 28.0 : 30.0;
+    final titleSize = compact ? 15.5 : 16.5;
+    final subtitleSize = compact ? 9.5 : 10.0;
+
     return Row(
+      mainAxisSize: compact ? MainAxisSize.min : MainAxisSize.max,
       children: [
-        const SizedBox(
-          width: 30,
-          height: 30,
-          child: CustomPaint(painter: _SidebarLogoPainter()),
+        SizedBox(
+          width: iconSize,
+          height: iconSize,
+          child: const CustomPaint(painter: BangunTrackLogoPainter()),
         ),
         const SizedBox(width: 9),
-        Expanded(
+        Flexible(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
-            children: const [
+            children: [
               Text.rich(
                 TextSpan(
                   style: TextStyle(
-                    fontSize: 16.5,
+                    fontSize: titleSize,
                     fontWeight: FontWeight.w700,
                     height: 1.1,
                     letterSpacing: -0.2,
                   ),
-                  children: [
+                  children: const [
                     TextSpan(
                       text: 'Bangun',
                       style: TextStyle(color: Colors.white),
@@ -249,15 +262,17 @@ class _SidebarBrandHeader extends StatelessWidget {
                     ),
                   ],
                 ),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
               ),
-              SizedBox(height: 2),
+              const SizedBox(height: 2),
               Text(
                 'Progres Proyek & RAB',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                  fontSize: 10,
-                  color: Color(0xFF9EB0A8),
+                  fontSize: subtitleSize,
+                  color: const Color(0xFF9EB0A8),
                 ),
               ),
             ],
@@ -268,8 +283,8 @@ class _SidebarBrandHeader extends StatelessWidget {
   }
 }
 
-class _SidebarLogoPainter extends CustomPainter {
-  const _SidebarLogoPainter();
+class BangunTrackLogoPainter extends CustomPainter {
+  const BangunTrackLogoPainter();
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -278,14 +293,14 @@ class _SidebarLogoPainter extends CustomPainter {
 
     final housePath = Path()
       ..moveTo(w * 0.50, h * 0.08)
-      ..lineTo(w * 0.94, h * 0.42)
-      ..lineTo(w * 0.86, h * 0.42)
-      ..lineTo(w * 0.86, h * 0.90)
-      ..quadraticBezierTo(w * 0.86, h * 0.94, w * 0.80, h * 0.94)
-      ..lineTo(w * 0.20, h * 0.94)
-      ..quadraticBezierTo(w * 0.14, h * 0.94, w * 0.14, h * 0.90)
-      ..lineTo(w * 0.14, h * 0.42)
-      ..lineTo(w * 0.06, h * 0.42)
+      ..lineTo(w * 0.92, h * 0.41)
+      ..lineTo(w * 0.84, h * 0.41)
+      ..lineTo(w * 0.84, h * 0.89)
+      ..quadraticBezierTo(w * 0.84, h * 0.93, w * 0.78, h * 0.93)
+      ..lineTo(w * 0.22, h * 0.93)
+      ..quadraticBezierTo(w * 0.16, h * 0.93, w * 0.16, h * 0.89)
+      ..lineTo(w * 0.16, h * 0.41)
+      ..lineTo(w * 0.08, h * 0.41)
       ..close();
 
     canvas.drawPath(
@@ -327,11 +342,24 @@ class _SidebarLogoPainter extends CustomPainter {
       ..strokeJoin = StrokeJoin.round
       ..style = PaintingStyle.stroke;
     final arrowPath = Path()
-      ..moveTo(w * 0.22, h * 0.78)
-      ..lineTo(w * 0.52, h * 0.55)
-      ..lineTo(w * 0.64, h * 0.62)
-      ..lineTo(w * 0.88, h * 0.33);
+      ..moveTo(w * 0.20, h * 0.79)
+      ..lineTo(w * 0.52, h * 0.57)
+      ..lineTo(w * 0.63, h * 0.63)
+      ..lineTo(w * 0.86, h * 0.34);
     canvas.drawPath(arrowPath, arrowPaint);
+
+    // Ujung panah putih agar sesuai ikon BangunTrack.
+    final headPath = Path()
+      ..moveTo(w * 0.93, h * 0.27)
+      ..lineTo(w * 0.77, h * 0.31)
+      ..lineTo(w * 0.89, h * 0.43)
+      ..close();
+    canvas.drawPath(
+      headPath,
+      Paint()
+        ..color = Colors.white
+        ..style = PaintingStyle.fill,
+    );
   }
 
   @override

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:progres_proyek_rab/app/theme/app_theme.dart';
 import 'package:progres_proyek_rab/features/dashboard/data/dashboard_models.dart';
 
@@ -99,102 +99,110 @@ class _WorkItemFormDialogState extends State<_WorkItemFormDialog> {
   @override
   Widget build(BuildContext context) {
     final isEdit = widget.existing != null;
+    final screenWidth = MediaQuery.sizeOf(context).width;
+    final dialogWidth = screenWidth - 80 < 280 ? 280.0 : screenWidth - 80;
 
     return AlertDialog(
       backgroundColor: AppTheme.cardBackground,
+      insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
       title: Text(
         isEdit ? 'Edit Item Pekerjaan' : 'Tambah Item Pekerjaan',
         style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
       ),
-      content: SizedBox(
-        width: 420,
-        child: SingleChildScrollView(
-          child: Form(
-            key: _formKey,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                TextFormField(
-                  controller: _nameController,
-                  decoration: const InputDecoration(
-                    labelText: 'Nama Pekerjaan',
-                    hintText: 'Contoh: Pondasi Batu Kali',
-                  ),
-                  validator: (value) => (value == null || value.trim().isEmpty)
-                      ? 'Nama pekerjaan wajib diisi.'
-                      : null,
-                ),
-                const SizedBox(height: 12),
-                Row(
-                  children: [
-                    Expanded(
-                      flex: 3,
-                      child: TextFormField(
-                        controller: _volumeController,
-                        keyboardType: const TextInputType.numberWithOptions(
-                          decimal: true,
-                        ),
-                        decoration: const InputDecoration(
-                          labelText: 'Volume',
-                        ),
-                        validator: (value) {
-                          final parsed = double.tryParse(value?.trim() ?? '');
-                          if (parsed == null || parsed <= 0) {
-                            return 'Volume harus > 0';
-                          }
-                          return null;
-                        },
-                      ),
+      content: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 420),
+        child: SizedBox(
+          width: dialogWidth,
+          child: SingleChildScrollView(
+            child: Form(
+              key: _formKey,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  TextFormField(
+                    controller: _nameController,
+                    decoration: const InputDecoration(
+                      labelText: 'Nama Pekerjaan',
+                      hintText: 'Contoh: Pondasi Batu Kali',
                     ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      flex: 2,
-                      child: TextFormField(
-                        controller: _unitController,
-                        decoration: const InputDecoration(
-                          labelText: 'Satuan',
+                    validator: (value) =>
+                        (value == null || value.trim().isEmpty)
+                            ? 'Nama pekerjaan wajib diisi.'
+                            : null,
+                  ),
+                  const SizedBox(height: 12),
+                  Row(
+                    children: [
+                      Expanded(
+                        flex: 3,
+                        child: TextFormField(
+                          controller: _volumeController,
+                          keyboardType: const TextInputType.numberWithOptions(
+                            decimal: true,
+                          ),
+                          decoration: const InputDecoration(
+                            labelText: 'Volume',
+                          ),
+                          validator: (value) {
+                            final parsed =
+                                double.tryParse(value?.trim() ?? '');
+                            if (parsed == null || parsed <= 0) {
+                              return 'Volume harus > 0';
+                            }
+                            return null;
+                          },
                         ),
-                        validator: (value) =>
-                            (value == null || value.trim().isEmpty)
-                                ? 'Wajib diisi'
-                                : null,
                       ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        flex: 2,
+                        child: TextFormField(
+                          controller: _unitController,
+                          decoration: const InputDecoration(
+                            labelText: 'Satuan',
+                          ),
+                          validator: (value) =>
+                              (value == null || value.trim().isEmpty)
+                                  ? 'Wajib diisi'
+                                  : null,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  TextFormField(
+                    controller: _unitPriceController,
+                    keyboardType: TextInputType.number,
+                    decoration: const InputDecoration(
+                      labelText: 'Harga Satuan (Rp)',
                     ),
-                  ],
-                ),
-                const SizedBox(height: 12),
-                TextFormField(
-                  controller: _unitPriceController,
-                  keyboardType: TextInputType.number,
-                  decoration: const InputDecoration(
-                    labelText: 'Harga Satuan (Rp)',
+                    validator: (value) {
+                      final parsed = double.tryParse(value?.trim() ?? '');
+                      if (parsed == null || parsed < 0) {
+                        return 'Harga satuan tidak valid.';
+                      }
+                      return null;
+                    },
                   ),
-                  validator: (value) {
-                    final parsed = double.tryParse(value?.trim() ?? '');
-                    if (parsed == null || parsed < 0) {
-                      return 'Harga satuan tidak valid.';
-                    }
-                    return null;
-                  },
-                ),
-                const SizedBox(height: 12),
-                TextFormField(
-                  controller: _weightController,
-                  keyboardType: const TextInputType.numberWithOptions(
-                    decimal: true,
+                  const SizedBox(height: 12),
+                  TextFormField(
+                    controller: _weightController,
+                    keyboardType: const TextInputType.numberWithOptions(
+                      decimal: true,
+                    ),
+                    decoration: const InputDecoration(
+                      labelText: 'Bobot Pekerjaan (%)',
+                    ),
+                    validator: (value) {
+                      final parsed = double.tryParse(value?.trim() ?? '');
+                      if (parsed == null || parsed < 0 || parsed > 100) {
+                        return 'Bobot harus antara 0 - 100.';
+                      }
+                      return null;
+                    },
                   ),
-                  decoration: const InputDecoration(
-                    labelText: 'Bobot Pekerjaan (%)',
-                  ),
-                  validator: (value) {
-                    final parsed = double.tryParse(value?.trim() ?? '');
-                    if (parsed == null || parsed < 0 || parsed > 100) {
-                      return 'Bobot harus antara 0 - 100.';
-                    }
-                    return null;
-                  },
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),
@@ -263,60 +271,67 @@ class _ProgressUpdateDialogState extends State<_ProgressUpdateDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final screenWidth = MediaQuery.sizeOf(context).width;
+    final dialogWidth = screenWidth - 80 < 280 ? 280.0 : screenWidth - 80;
+
     return AlertDialog(
       backgroundColor: AppTheme.cardBackground,
+      insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
       title: Text(
-        'Update Progres · ${widget.item.name}',
+        'Update Progres — ${widget.item.name}',
         style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
       ),
-      content: SizedBox(
-        width: 400,
-        child: SingleChildScrollView(
-          child: Form(
-            key: _formKey,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                TextFormField(
-                  controller: _progressController,
-                  keyboardType: const TextInputType.numberWithOptions(
-                    decimal: true,
+      content: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 400),
+        child: SizedBox(
+          width: dialogWidth,
+          child: SingleChildScrollView(
+            child: Form(
+              key: _formKey,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  TextFormField(
+                    controller: _progressController,
+                    keyboardType: const TextInputType.numberWithOptions(
+                      decimal: true,
+                    ),
+                    decoration: const InputDecoration(
+                      labelText: 'Progres Pekerjaan (%)',
+                    ),
+                    validator: (value) {
+                      final parsed = _parseProgress(value);
+                      if (parsed == null || parsed < 0 || parsed > 100) {
+                        return 'Progres harus antara 0 - 100.';
+                      }
+                      return null;
+                    },
                   ),
-                  decoration: const InputDecoration(
-                    labelText: 'Progres Pekerjaan (%)',
+                  const SizedBox(height: 12),
+                  TextFormField(
+                    controller: _realizationController,
+                    keyboardType: TextInputType.number,
+                    decoration: const InputDecoration(
+                      labelText: 'Realisasi Biaya (Rp)',
+                    ),
+                    validator: (value) {
+                      final parsed = _parseRupiah(value);
+                      if (parsed == null || parsed < 0) {
+                        return 'Nominal realisasi tidak valid.';
+                      }
+                      return null;
+                    },
                   ),
-                  validator: (value) {
-                    final parsed = _parseProgress(value);
-                    if (parsed == null || parsed < 0 || parsed > 100) {
-                      return 'Progres harus antara 0 - 100.';
-                    }
-                    return null;
-                  },
-                ),
-                const SizedBox(height: 12),
-                TextFormField(
-                  controller: _realizationController,
-                  keyboardType: TextInputType.number,
-                  decoration: const InputDecoration(
-                    labelText: 'Realisasi Biaya (Rp)',
+                  const SizedBox(height: 12),
+                  TextFormField(
+                    controller: _noteController,
+                    decoration: const InputDecoration(
+                      labelText: 'Catatan (opsional)',
+                      hintText: 'Contoh: Pekerjaan tahap pengecoran selesai',
+                    ),
                   ),
-                  validator: (value) {
-                    final parsed = _parseRupiah(value);
-                    if (parsed == null || parsed < 0) {
-                      return 'Nominal realisasi tidak valid.';
-                    }
-                    return null;
-                  },
-                ),
-                const SizedBox(height: 12),
-                TextFormField(
-                  controller: _noteController,
-                  decoration: const InputDecoration(
-                    labelText: 'Catatan (opsional)',
-                    hintText: 'Contoh: Pekerjaan tahap pengecoran selesai',
-                  ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),

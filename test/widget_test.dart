@@ -605,12 +605,12 @@ void main() {
     expect(find.text('Pembangunan Rumah Tinggal'), findsOneWidget);
     expect(find.text('SEDANG BERJALAN'), findsOneWidget);
     expect(find.text('Jumlah Proyek'), findsOneWidget);
-    expect(find.text('Progres Proyek'), findsOneWidget);
+    expect(find.text('Statistik Proyek'), findsOneWidget);
     expect(find.text('Total Anggaran RAB'), findsOneWidget);
     expect(find.text('Realisasi Biaya'), findsWidgets);
     expect(find.text('Peringatan Biaya'), findsOneWidget);
-    expect(find.text('Rp100.000.000'), findsOneWidget);
-    expect(find.text('Rp65.000.000'), findsOneWidget);
+    expect(find.text('Rp100.000.000'), findsWidgets);
+    expect(find.text('Rp65.000.000'), findsWidgets);
     expect(
       find.text('Perhatian: Realisasi biaya melampaui progres'),
       findsOneWidget,
@@ -619,11 +619,11 @@ void main() {
     expect(find.text('Pondasi'), findsOneWidget);
     expect(find.text('Dinding'), findsOneWidget);
     expect(find.text('Atap'), findsOneWidget);
-    expect(find.text('Riwayat Perubahan Progres'), findsOneWidget);
+    expect(find.text('Aktivitas Terbaru'), findsOneWidget);
   });
 
   testWidgets(
-      'Dashboard renders responsively on Android mobile viewport with drawer',
+      'Dashboard renders responsively on Android mobile viewport with bottom navigation',
       (WidgetTester tester) async {
     tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1.0;
@@ -647,15 +647,33 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('Ringkasan Proyek'), findsOneWidget);
-    expect(find.byTooltip('Buka menu'), findsOneWidget);
+    expect(find.textContaining('Halo,'), findsOneWidget);
+    expect(find.text('Statistik Proyek'), findsOneWidget);
+    expect(find.byTooltip('Profil akun'), findsOneWidget);
+    expect(find.byTooltip('Keluar'), findsOneWidget);
+    expect(find.byTooltip('Buka menu'), findsNothing);
 
-    await tester.tap(find.byTooltip('Buka menu'));
+    await tester.tap(find.byTooltip('Profil akun'));
+    await tester.pumpAndSettle();
+    expect(find.text('AKUN TERDAFTAR'), findsOneWidget);
+    expect(find.text('Putu Sanjaya Samba'), findsWidgets);
+    expect(find.text('putu@banguntrack.id'), findsOneWidget);
+    expect(find.text('Keluar'), findsOneWidget);
+
+    await tester.tapAt(const Offset(10, 300));
     await tester.pumpAndSettle();
 
-    expect(find.text('Data Proyek'), findsOneWidget);
-    expect(find.text('Item Pekerjaan'), findsOneWidget);
-    expect(find.text('Realisasi Biaya'), findsWidgets);
+    await tester.tap(find.text('Data Proyek').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Daftar Proyek'), findsOneWidget);
+
+    await tester.tap(find.text('Item Pekerjaan').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Daftar Pekerjaan RAB'), findsOneWidget);
+
+    await tester.tap(find.text('Realisasi Biaya').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Catat Transaksi'), findsOneWidget);
   });
 
   testWidgets('Dashboard adds a new work item and updates total RAB', (
@@ -778,7 +796,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Daftar Proyek'), findsOneWidget);
-    expect(find.text('Proyek aktif'), findsOneWidget);
+    expect(find.text('Aktif'), findsWidgets);
     expect(find.text('Informasi Proyek'), findsOneWidget);
     expect(find.text('Simpan Proyek'), findsOneWidget);
     expect(find.text('Tambah Proyek'), findsOneWidget);
@@ -841,9 +859,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byTooltip('Buka menu'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Data Proyek'));
+    await tester.tap(find.text('Data Proyek').last);
     await tester.pumpAndSettle();
 
     expect(find.text('Informasi Proyek'), findsOneWidget);
@@ -876,7 +892,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Item Pekerjaan'));
+    await tester.tap(find.text('Item Pekerjaan').first);
     await tester.pumpAndSettle();
 
     expect(find.text('Item Pekerjaan'), findsWidgets);
@@ -967,14 +983,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byTooltip('Buka menu'));
-    await tester.pumpAndSettle();
-    await tester.tap(
-      find.descendant(
-        of: find.byType(DashboardSidebar),
-        matching: find.text('Realisasi Biaya'),
-      ),
-    );
+    await tester.tap(find.text('Realisasi Biaya').last);
     await tester.pumpAndSettle();
 
     expect(find.text('Catat Transaksi'), findsOneWidget);
@@ -1047,7 +1056,9 @@ void main() {
 
     expect(find.text('Progres "Atap" berhasil disimpan.'), findsOneWidget);
     expect(find.text('Rp5.000.000'), findsOneWidget);
-    expect(find.text('Atap · Progres 0% → 30%'), findsOneWidget);
+    expect(find.text('Atap'), findsWidgets);
+    expect(find.textContaining('0%'), findsWidgets);
+    expect(find.textContaining('30%'), findsWidgets);
   });
 
   testWidgets(

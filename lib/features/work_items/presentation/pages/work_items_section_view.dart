@@ -34,79 +34,71 @@ class WorkItemsSectionView extends StatelessWidget {
         LayoutBuilder(
           builder: (context, constraints) {
             final isNarrow = constraints.maxWidth < 540;
-            const headerText = Column(
+            final isMobile = constraints.maxWidth < 900;
+            final headerText = Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  'MANAJEMEN KONSTRUKSI',
-                  style: TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: 1.0,
-                    color: AppTheme.textSecondary,
+                if (!isMobile)
+                  const Text(
+                    'MANAJEMEN KONSTRUKSI',
+                    style: TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: 1.0,
+                      color: AppTheme.textSecondary,
+                    ),
                   ),
-                ),
-                SizedBox(height: 6),
+                if (!isMobile) const SizedBox(height: 6),
                 Text(
                   'Item Pekerjaan',
                   style: TextStyle(
-                    fontSize: 26,
-                    fontWeight: FontWeight.w700,
+                    fontSize: isMobile ? 24 : 26,
+                    fontWeight: FontWeight.w800,
                     letterSpacing: -0.4,
                     height: 1.15,
                     color: AppTheme.textPrimary,
                   ),
                 ),
-                SizedBox(height: 4),
+                const SizedBox(height: 4),
                 Text(
-                  'Pantau progres pekerjaan dan penggunaan anggaran proyek.',
-                  style: TextStyle(
-                    fontSize: 13.5,
-                    color: AppTheme.textSecondary,
-                  ),
+                  isMobile
+                      ? 'Kelola RAB, progres, dan dokumentasi pekerjaan.'
+                      : 'Pantau progres pekerjaan dan penggunaan anggaran proyek.',
+                  style: const TextStyle(fontSize: 13.5, color: AppTheme.textSecondary),
                 ),
               ],
             );
 
-            final addButton = FilledButton.icon(
-              onPressed: isMutating ? null : onAddItem,
-              icon: const Icon(Icons.add, size: 17),
-              label: const Text(
-                'Tambah Item',
-                style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
-              ),
-              style: FilledButton.styleFrom(
-                backgroundColor: AppTheme.primaryGreen,
-                foregroundColor: Colors.white,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 12,
+            final addButton = SizedBox(
+              width: isNarrow ? double.infinity : null,
+              height: 48,
+              child: FilledButton.icon(
+                onPressed: isMutating ? null : onAddItem,
+                icon: const Icon(Icons.add_rounded, size: 18),
+                label: const Text(
+                  'Tambah Item',
+                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
                 ),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(8),
+                style: FilledButton.styleFrom(
+                  backgroundColor: AppTheme.primaryGreen,
+                  foregroundColor: Colors.white,
+                  padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                  elevation: 0,
                 ),
-                elevation: 0,
               ),
             );
 
             if (isNarrow) {
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  headerText,
-                  const SizedBox(height: 14),
-                  addButton,
-                ],
+                children: [headerText, const SizedBox(height: 16), addButton],
               );
             }
 
             return Row(
               crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                const Expanded(child: headerText),
-                const SizedBox(width: 16),
-                addButton,
-              ],
+              children: [Expanded(child: headerText), const SizedBox(width: 16), addButton],
             );
           },
         ),
@@ -127,7 +119,10 @@ class WorkItemsSectionView extends StatelessWidget {
             ),
           )
         else ...[
-          ProjectHeroBanner(project: snapshot.activeProject),
+          ProjectHeroBanner(
+            project: snapshot.activeProject,
+            progressPercent: snapshot.overallProgressPercent,
+          ),
           const SizedBox(height: 20),
           RabWorkItemsSection(
             items: snapshot.workItems,

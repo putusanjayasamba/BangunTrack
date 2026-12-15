@@ -8,52 +8,73 @@ class ProgressHistorySection extends StatelessWidget {
   const ProgressHistorySection({
     super.key,
     required this.entries,
+    this.compact = false,
+    this.showTitle = true,
   });
 
   final List<ProgressHistoryEntry> entries;
+  final bool compact;
+  final bool showTitle;
 
   @override
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(20),
+      padding: EdgeInsets.all(compact ? 16 : 20),
       decoration: BoxDecoration(
         color: AppTheme.cardBackground,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFFE6E9E2)),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x060F241C),
-            blurRadius: 12,
-            offset: Offset(0, 4),
-          ),
-        ],
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: const Color(0xFFE7EBE4)),
+        boxShadow: AppTheme.softShadow,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
-            'Riwayat Perubahan Progres',
-            style: TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.w700,
-              color: AppTheme.textPrimary,
-            ),
-          ),
-          const SizedBox(height: 8),
-          if (entries.isEmpty)
+          if (showTitle) ...[
             const Text(
-              'Belum ada perubahan progres. Perubahan yang berhasil disimpan akan muncul di sini.',
+              'Riwayat Perubahan Progres',
               style: TextStyle(
-                fontSize: 12.5,
-                color: AppTheme.textSecondary,
+                fontSize: 16,
+                fontWeight: FontWeight.w700,
+                color: AppTheme.textPrimary,
               ),
+            ),
+            const SizedBox(height: 8),
+          ],
+          if (entries.isEmpty)
+            Row(
+              children: [
+                Container(
+                  width: 36,
+                  height: 36,
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFEEF5F1),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: const Icon(Icons.history_rounded,
+                      size: 18, color: AppTheme.primaryGreen),
+                ),
+                const SizedBox(width: 12),
+                const Expanded(
+                  child: Text(
+                    'Belum ada aktivitas progres.',
+                    style: TextStyle(
+                      fontSize: 12.5,
+                      color: AppTheme.textSecondary,
+                    ),
+                  ),
+                ),
+              ],
             )
           else
             Column(
               children: entries.asMap().entries.map((entry) {
                 final isLast = entry.key == entries.length - 1;
                 final item = entry.value;
+                final subtitle = item.previousRealization != null &&
+                        item.newRealization != null
+                    ? 'Realisasi ${CurrencyFormatter.formatIdr(item.newRealization!)} ? ${_formatTimestamp(item.updatedAt)}'
+                    : _formatTimestamp(item.updatedAt);
                 return Container(
                   padding: const EdgeInsets.symmetric(vertical: 10),
                   decoration: BoxDecoration(
@@ -67,13 +88,15 @@ class ProgressHistorySection extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Container(
-                        margin: const EdgeInsets.only(top: 5),
-                        width: 7,
-                        height: 7,
-                        decoration: const BoxDecoration(
-                          color: AppTheme.primaryGreen,
-                          shape: BoxShape.circle,
+                        margin: const EdgeInsets.only(top: 2),
+                        width: 32,
+                        height: 32,
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFEEF5F1),
+                          borderRadius: BorderRadius.circular(10),
                         ),
+                        child: const Icon(Icons.check_circle_outline_rounded,
+                            size: 16, color: AppTheme.primaryGreen),
                       ),
                       const SizedBox(width: 10),
                       Expanded(
@@ -81,21 +104,29 @@ class ProgressHistorySection extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              '${item.workItemName} · Progres ${item.previousProgress.round()}% → ${item.newProgress.round()}%',
+                              item.workItemName,
                               style: const TextStyle(
-                                fontSize: 13,
+                                fontSize: 13.5,
                                 fontWeight: FontWeight.w600,
                                 color: AppTheme.textPrimary,
                               ),
                             ),
                             const SizedBox(height: 2),
                             Text(
-                              item.previousRealization != null &&
-                                      item.newRealization != null
-                                  ? 'Realisasi: ${CurrencyFormatter.formatIdr(item.previousRealization!)} → ${CurrencyFormatter.formatIdr(item.newRealization!)}${item.note != null ? ' · ${item.note}' : ''}'
-                                  : 'Diperbarui pada ${_formatTimestamp(item.updatedAt)}',
+                              'Progres ${item.previousProgress.round()}% ? ${item.newProgress.round()}%',
                               style: const TextStyle(
                                 fontSize: 12,
+                                fontWeight: FontWeight.w600,
+                                color: AppTheme.primaryGreen,
+                              ),
+                            ),
+                            const SizedBox(height: 2),
+                            Text(
+                              item.note != null && item.note!.trim().isNotEmpty
+                                  ? '$subtitle ? ${item.note}'
+                                  : subtitle,
+                              style: const TextStyle(
+                                fontSize: 11.5,
                                 color: AppTheme.textSecondary,
                               ),
                             ),

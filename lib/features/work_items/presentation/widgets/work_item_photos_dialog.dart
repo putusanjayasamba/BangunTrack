@@ -166,7 +166,9 @@ class _WorkItemPhotosDialogState extends State<_WorkItemPhotosDialog> {
         title: const Text('Hapus Foto'),
         content: Text('Hapus foto "${photo.resolvedFileName}"?'),
         actions: [
-          TextButton(onPressed: () => Navigator.of(ctx).pop(false), child: const Text('Batal')),
+          TextButton(
+              onPressed: () => Navigator.of(ctx).pop(false),
+              child: const Text('Batal')),
           FilledButton(
             onPressed: () => Navigator.of(ctx).pop(true),
             style: FilledButton.styleFrom(backgroundColor: Colors.redAccent),
@@ -181,11 +183,13 @@ class _WorkItemPhotosDialogState extends State<_WorkItemPhotosDialog> {
       _successMessage = null;
     });
     try {
-      final updatedSnapshot = await widget.dashboardRepository.deleteWorkItemPhoto(
+      final updatedSnapshot =
+          await widget.dashboardRepository.deleteWorkItemPhoto(
         photoId: photo.id,
         workItemId: widget.item.id,
       );
-      final refreshedPhotos = await widget.dashboardRepository.loadWorkItemPhotos(widget.item.id);
+      final refreshedPhotos =
+          await widget.dashboardRepository.loadWorkItemPhotos(widget.item.id);
       if (!mounted) return;
       setState(() {
         _latestSnapshot = updatedSnapshot;
@@ -206,7 +210,7 @@ class _WorkItemPhotosDialogState extends State<_WorkItemPhotosDialog> {
       context: context,
       builder: (previewContext) => Dialog(
         backgroundColor: AppTheme.cardBackground,
-        insetPadding: const EdgeInsets.all(20),
+        insetPadding: const EdgeInsets.all(16),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 720, maxHeight: 680),
@@ -221,7 +225,10 @@ class _WorkItemPhotosDialogState extends State<_WorkItemPhotosDialog> {
                     Expanded(
                       child: Text(
                         widget.item.name,
-                        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppTheme.textPrimary),
+                        style: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w700,
+                            color: AppTheme.textPrimary),
                       ),
                     ),
                     IconButton(
@@ -245,12 +252,21 @@ class _WorkItemPhotosDialogState extends State<_WorkItemPhotosDialog> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(photo.resolvedFileName, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppTheme.textPrimary)),
+                    Text(photo.resolvedFileName,
+                        style: const TextStyle(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w600,
+                            color: AppTheme.textPrimary)),
                     const SizedBox(height: 4),
-                    Text(_formatDate(photo.createdAt), style: const TextStyle(fontSize: 12, color: AppTheme.textSecondary)),
-                    if (photo.description != null && photo.description!.trim().isNotEmpty) ...[
+                    Text(_formatDate(photo.createdAt),
+                        style: const TextStyle(
+                            fontSize: 12, color: AppTheme.textSecondary)),
+                    if (photo.description != null &&
+                        photo.description!.trim().isNotEmpty) ...[
                       const SizedBox(height: 8),
-                      Text(photo.description!, style: const TextStyle(fontSize: 13, color: AppTheme.textPrimary)),
+                      Text(photo.description!,
+                          style: const TextStyle(
+                              fontSize: 13, color: AppTheme.textPrimary)),
                     ],
                   ],
                 ),
@@ -262,10 +278,13 @@ class _WorkItemPhotosDialogState extends State<_WorkItemPhotosDialog> {
     );
   }
 
-  static Widget _photoImage(WorkItemPhotoEntry photo, {BoxFit fit = BoxFit.cover}) {
+  static Widget _photoImage(WorkItemPhotoEntry photo,
+      {BoxFit fit = BoxFit.cover}) {
     final bytes = photo.imageBytes;
     if (bytes != null && bytes.isNotEmpty) {
-      return Image.memory(bytes, fit: fit, errorBuilder: (_, _, _) => const _PhotoFallback());
+      return Image.memory(bytes,
+          fit: fit,
+          errorBuilder: (_, _, _) => const _PhotoFallback());
     }
     final url = photo.imageUrl;
     if (url != null && url.isNotEmpty) {
@@ -275,7 +294,11 @@ class _WorkItemPhotosDialogState extends State<_WorkItemPhotosDialog> {
         errorBuilder: (_, _, _) => const _PhotoFallback(),
         loadingBuilder: (context, child, progress) {
           if (progress == null) return child;
-          return const Center(child: SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2)));
+          return const Center(
+              child: SizedBox(
+                  width: 20,
+                  height: 20,
+                  child: CircularProgressIndicator(strokeWidth: 2)));
         },
       );
     }
@@ -284,17 +307,22 @@ class _WorkItemPhotosDialogState extends State<_WorkItemPhotosDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final screen = MediaQuery.sizeOf(context);
+    final dialogWidth = screen.width < 808 ? screen.width - 32 : 760.0;
+    final dialogHeight = screen.height < 760 ? screen.height - 32 : 720.0;
+    final hPad = screen.width < 480 ? 16.0 : 24.0;
+
     return AlertDialog(
       backgroundColor: AppTheme.cardBackground,
       surfaceTintColor: Colors.transparent,
-      insetPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
+      insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       contentPadding: EdgeInsets.zero,
       content: SizedBox(
-        width: 760,
-        height: 720,
+        width: dialogWidth,
+        height: dialogHeight,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(24, 20, 24, 20),
+          padding: EdgeInsets.fromLTRB(hPad, 20, hPad, 20),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -305,11 +333,16 @@ class _WorkItemPhotosDialogState extends State<_WorkItemPhotosDialog> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Dokumentasi · ${widget.item.name}', style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: AppTheme.textPrimary)),
+                        Text('Dokumentasi · ${widget.item.name}',
+                            style: const TextStyle(
+                                fontSize: 20,
+                                fontWeight: FontWeight.w700,
+                                color: AppTheme.textPrimary)),
                         const SizedBox(height: 4),
                         Text(
                           '${_photos.length} foto tersimpan',
-                          style: const TextStyle(fontSize: 13, color: AppTheme.textSecondary),
+                          style: const TextStyle(
+                              fontSize: 13, color: AppTheme.textSecondary),
                         ),
                       ],
                     ),
@@ -323,20 +356,33 @@ class _WorkItemPhotosDialogState extends State<_WorkItemPhotosDialog> {
               ),
               const SizedBox(height: 14),
               const Divider(height: 1, color: Color(0xFFE6E9E2)),
-              const SizedBox(height: 16),
-              _buildUploadPanel(),
-              if (_errorMessage != null) ...[
-                const SizedBox(height: 12),
-                _InlineMessage(message: _errorMessage!, isError: true),
-              ],
-              if (_successMessage != null) ...[
-                const SizedBox(height: 12),
-                _InlineMessage(message: _successMessage!, isError: false),
-              ],
-              const SizedBox(height: 18),
-              const Text('Foto tersimpan', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppTheme.textPrimary)),
-              const SizedBox(height: 10),
-              Expanded(child: _buildPhotoContent()),
+              const SizedBox(height: 12),
+              Expanded(
+                child: SingleChildScrollView(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      _buildUploadPanel(),
+                      if (_errorMessage != null) ...[
+                        const SizedBox(height: 12),
+                        _InlineMessage(message: _errorMessage!, isError: true),
+                      ],
+                      if (_successMessage != null) ...[
+                        const SizedBox(height: 12),
+                        _InlineMessage(message: _successMessage!, isError: false),
+                      ],
+                      const SizedBox(height: 18),
+                      const Text('Foto tersimpan',
+                          style: TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w700,
+                              color: AppTheme.textPrimary)),
+                      const SizedBox(height: 10),
+                      _buildPhotoContent(),
+                    ],
+                  ),
+                ),
+              ),
             ],
           ),
         ),
@@ -361,12 +407,14 @@ class _WorkItemPhotosDialogState extends State<_WorkItemPhotosDialog> {
             runSpacing: 10,
             children: [
               OutlinedButton.icon(
-                onPressed: _isUploading ? null : () => _pickPhoto(fromCamera: false),
+                onPressed:
+                    _isUploading ? null : () => _pickPhoto(fromCamera: false),
                 icon: const Icon(Icons.photo_library_outlined, size: 18),
                 label: const Text('Pilih dari Galeri'),
               ),
               OutlinedButton.icon(
-                onPressed: _isUploading ? null : () => _pickPhoto(fromCamera: true),
+                onPressed:
+                    _isUploading ? null : () => _pickPhoto(fromCamera: true),
                 icon: const Icon(Icons.photo_camera_outlined, size: 18),
                 label: const Text('Ambil Foto'),
               ),
@@ -385,22 +433,32 @@ class _WorkItemPhotosDialogState extends State<_WorkItemPhotosDialog> {
                 children: [
                   ClipRRect(
                     borderRadius: BorderRadius.circular(8),
-                    child: Image.memory(selected.bytes, width: 56, height: 56, fit: BoxFit.cover),
+                    child: Image.memory(selected.bytes,
+                        width: 56, height: 56, fit: BoxFit.cover),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
-                    child: Text(selected.fileName, maxLines: 1, overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppTheme.textPrimary)),
+                    child: Text(selected.fileName,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w600,
+                            color: AppTheme.textPrimary)),
                   ),
                   TextButton(
-                    onPressed: _isUploading ? null : () => setState(() => _selectedPhoto = null),
+                    onPressed: _isUploading
+                        ? null
+                        : () => setState(() => _selectedPhoto = null),
                     child: const Text('Batal'),
                   ),
                 ],
               ),
             )
           else
-            const Text('Belum ada foto dipilih. Format umum didukung (JPG/PNG/WebP). Maks 5 MB.', style: TextStyle(fontSize: 12, color: AppTheme.textSecondary)),
+            const Text(
+                'Belum ada foto dipilih. Format umum didukung (JPG/PNG/WebP). Maks 5 MB.',
+                style: TextStyle(fontSize: 12, color: AppTheme.textSecondary)),
           const SizedBox(height: 12),
           TextField(
             controller: _descriptionController,
@@ -412,18 +470,31 @@ class _WorkItemPhotosDialogState extends State<_WorkItemPhotosDialog> {
               hintText: 'Contoh: Pengecoran lantai 1 selesai',
               filled: true,
               fillColor: Colors.white,
-              border: OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: AppTheme.borderNeutral)),
-              enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: AppTheme.borderNeutral)),
+              border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(10),
+                  borderSide: const BorderSide(color: AppTheme.borderNeutral)),
+              enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(10),
+                  borderSide: const BorderSide(color: AppTheme.borderNeutral)),
             ),
           ),
           const SizedBox(height: 12),
           Align(
             alignment: Alignment.centerRight,
             child: FilledButton.icon(
-              onPressed: (selected == null || _isUploading) ? null : _uploadSelectedPhoto,
-              style: FilledButton.styleFrom(backgroundColor: AppTheme.primaryGreen, foregroundColor: Colors.white, padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12)),
+              onPressed:
+                  (selected == null || _isUploading) ? null : _uploadSelectedPhoto,
+              style: FilledButton.styleFrom(
+                  backgroundColor: AppTheme.primaryGreen,
+                  foregroundColor: Colors.white,
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 18, vertical: 12)),
               icon: _isUploading
-                  ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
+                  ? const SizedBox(
+                      width: 16,
+                      height: 16,
+                      child: CircularProgressIndicator(
+                          strokeWidth: 2, color: Colors.white))
                   : const Icon(Icons.cloud_upload_outlined, size: 18),
               label: Text(_isUploading ? 'Mengunggah...' : 'Unggah Foto'),
             ),
@@ -435,27 +506,46 @@ class _WorkItemPhotosDialogState extends State<_WorkItemPhotosDialog> {
 
   Widget _buildPhotoContent() {
     if (_isLoadingPhotos) {
-      return const Center(child: SizedBox(width: 28, height: 28, child: CircularProgressIndicator(strokeWidth: 2.5)));
+      return const Padding(
+        padding: EdgeInsets.symmetric(vertical: 32),
+        child: Center(
+            child: SizedBox(
+                width: 28,
+                height: 28,
+                child: CircularProgressIndicator(strokeWidth: 2.5))),
+      );
     }
     if (_photos.isEmpty) {
       return Container(
         width: double.infinity,
-        decoration: BoxDecoration(color: const Color(0xFFF8FAF6), borderRadius: BorderRadius.circular(14), border: Border.all(color: AppTheme.borderNeutral)),
+        decoration: BoxDecoration(
+            color: const Color(0xFFF8FAF6),
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: AppTheme.borderNeutral)),
         padding: const EdgeInsets.all(24),
         child: const Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Icon(Icons.photo_outlined, size: 36, color: AppTheme.textSecondary),
             SizedBox(height: 10),
-            Text('Belum ada foto dokumentasi.', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: AppTheme.textPrimary)),
+            Text('Belum ada foto dokumentasi.',
+                style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                    color: AppTheme.textPrimary)),
             SizedBox(height: 4),
-            Text('Foto yang disimpan akan tampil di sini dan tetap tersedia saat aplikasi dibuka kembali.', textAlign: TextAlign.center, style: TextStyle(fontSize: 12, color: AppTheme.textSecondary)),
+            Text(
+                'Foto yang disimpan akan tampil di sini dan tetap tersedia saat aplikasi dibuka kembali.',
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 12, color: AppTheme.textSecondary)),
           ],
         ),
       );
     }
 
     return GridView.builder(
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
       gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
         maxCrossAxisExtent: 220,
         mainAxisSpacing: 12,
@@ -483,7 +573,10 @@ class _PhotoTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DecoratedBox(
-      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(14), border: Border.all(color: AppTheme.borderNeutral)),
+      decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: AppTheme.borderNeutral)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -492,7 +585,8 @@ class _PhotoTile extends StatelessWidget {
               fit: StackFit.expand,
               children: [
                 ClipRRect(
-                  borderRadius: const BorderRadius.vertical(top: Radius.circular(13)),
+                  borderRadius:
+                      const BorderRadius.vertical(top: Radius.circular(13)),
                   child: _WorkItemPhotosDialogState._photoImage(photo),
                 ),
                 if (onDelete != null)
@@ -507,7 +601,8 @@ class _PhotoTile extends StatelessWidget {
                         onTap: onDelete,
                         child: const Padding(
                           padding: EdgeInsets.all(6),
-                          child: Icon(Icons.delete_outline_rounded, size: 18, color: Colors.redAccent),
+                          child: Icon(Icons.delete_outline_rounded,
+                              size: 18, color: Colors.redAccent),
                         ),
                       ),
                     ),
@@ -520,12 +615,25 @@ class _PhotoTile extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(photo.resolvedFileName, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppTheme.textPrimary)),
+                Text(photo.resolvedFileName,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                        color: AppTheme.textPrimary)),
                 const SizedBox(height: 2),
-                Text(_formatDate(photo.createdAt), style: const TextStyle(fontSize: 11, color: AppTheme.textSecondary)),
-                if (photo.description != null && photo.description!.trim().isNotEmpty) ...[
+                Text(_formatDate(photo.createdAt),
+                    style: const TextStyle(
+                        fontSize: 11, color: AppTheme.textSecondary)),
+                if (photo.description != null &&
+                    photo.description!.trim().isNotEmpty) ...[
                   const SizedBox(height: 4),
-                  Text(photo.description!, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 11, color: AppTheme.textSecondary)),
+                  Text(photo.description!,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                          fontSize: 11, color: AppTheme.textSecondary)),
                 ],
               ],
             ),
@@ -540,7 +648,11 @@ class _PhotoFallback extends StatelessWidget {
   const _PhotoFallback();
   @override
   Widget build(BuildContext context) {
-    return Container(color: const Color(0xFFEFF2EA), alignment: Alignment.center, child: const Icon(Icons.broken_image_outlined, color: AppTheme.textSecondary));
+    return Container(
+        color: const Color(0xFFEFF2EA),
+        alignment: Alignment.center,
+        child: const Icon(Icons.broken_image_outlined,
+            color: AppTheme.textSecondary));
   }
 }
 
@@ -554,8 +666,13 @@ class _InlineMessage extends StatelessWidget {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-      decoration: BoxDecoration(color: color.withValues(alpha: 0.08), borderRadius: BorderRadius.circular(10), border: Border.all(color: color.withValues(alpha: 0.2))),
-      child: Text(message, style: TextStyle(fontSize: 12, color: color, fontWeight: FontWeight.w500)),
+      decoration: BoxDecoration(
+          color: color.withValues(alpha: 0.08),
+          borderRadius: BorderRadius.circular(10),
+          border: Border.all(color: color.withValues(alpha: 0.2))),
+      child: Text(message,
+          style:
+              TextStyle(fontSize: 12, color: color, fontWeight: FontWeight.w500)),
     );
   }
 }

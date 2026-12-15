@@ -86,15 +86,19 @@ class _ProjectFormDialogState extends State<_ProjectFormDialog> {
   Widget build(BuildContext context) {
     final isEdit = widget.existing != null;
 
+    final screenWidth = MediaQuery.sizeOf(context).width;
     return AlertDialog(
       backgroundColor: AppTheme.cardBackground,
+      insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
       title: Text(
         isEdit ? 'Edit Proyek' : 'Tambah Proyek Baru',
         style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
       ),
-      content: SizedBox(
-        width: 440,
-        child: SingleChildScrollView(
+      content: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 440, minWidth: 0),
+        child: SizedBox(
+          width: screenWidth - 80 < 280 ? 280.0 : screenWidth - 80,
+          child: SingleChildScrollView(
           child: Form(
             key: _formKey,
             child: Column(
@@ -155,6 +159,7 @@ class _ProjectFormDialogState extends State<_ProjectFormDialog> {
                   ),
                 ),
               ],
+            ),
             ),
           ),
         ),
