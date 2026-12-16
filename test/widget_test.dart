@@ -650,7 +650,8 @@ void main() {
     expect(find.textContaining('Halo,'), findsOneWidget);
     expect(find.text('Statistik Proyek'), findsOneWidget);
     expect(find.byTooltip('Profil akun'), findsOneWidget);
-    expect(find.byTooltip('Keluar'), findsOneWidget);
+    expect(find.byTooltip('Keluar'), findsNothing);
+    expect(find.text('Keluar'), findsNothing);
     expect(find.byTooltip('Buka menu'), findsNothing);
 
     await tester.tap(find.byTooltip('Profil akun'));

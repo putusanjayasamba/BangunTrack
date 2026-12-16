@@ -430,7 +430,6 @@ class _DashboardPageState extends State<DashboardPage> {
                       sectionLabel: _activeSection.label,
                       user: widget.user,
                       onSignOut: _handleSignOut,
-                      isSigningOut: _isSigningOut,
                     ),
                     Expanded(
                       child: _buildBody(
@@ -693,14 +692,12 @@ class _TopBreadcrumbBar extends StatelessWidget {
     required this.sectionLabel,
     required this.user,
     required this.onSignOut,
-    required this.isSigningOut,
   });
 
   final bool isDesktop;
   final String sectionLabel;
   final AuthUserInfo user;
   final VoidCallback onSignOut;
-  final bool isSigningOut;
 
   @override
   Widget build(BuildContext context) {
@@ -765,10 +762,10 @@ class _TopBreadcrumbBar extends StatelessWidget {
     final initials = DashboardSidebar.buildUserInitials(displayName);
 
     // Mobile: navbar gelap dengan logo + nama BangunTrack di kiri,
-    // profil akun (popup detail akun + logout) & tombol logout di kanan.
+    // profil akun (popup detail akun + logout) di kanan.
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(12, 10, 8, 10),
+      padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
       decoration: const BoxDecoration(
         color: Color(0xFF11211B),
         border: Border(bottom: BorderSide(color: Color(0xFF1E332B))),
@@ -896,25 +893,6 @@ class _TopBreadcrumbBar extends StatelessWidget {
                   ],
                 ),
               ),
-            ),
-            const SizedBox(width: 2),
-            IconButton(
-              tooltip: 'Keluar',
-              onPressed: isSigningOut ? null : onSignOut,
-              icon: isSigningOut
-                  ? const SizedBox(
-                      width: 18,
-                      height: 18,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2,
-                        color: Color(0xFFA7B8B0),
-                      ),
-                    )
-                  : const Icon(
-                      Icons.logout_rounded,
-                      size: 20,
-                      color: Color(0xFFC2D0CA),
-                    ),
             ),
           ],
         ),
