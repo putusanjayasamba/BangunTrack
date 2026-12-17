@@ -41,13 +41,28 @@ class LocalWorkItemRepository {
     if (ownerId == null) return const <RabWorkItem>[];
 
     final database = await _databaseService.database;
-    final rows = await database.query(
-      LocalDatabaseService.tableWorkItems,
-      where: 'project_id = ? AND $_ownedProjectClause',
-      whereArgs: <Object?>[projectId, ownerId],
-      orderBy: 'created_at ASC',
+    final rows = await database.rawQuery(
+      '''
+      SELECT wi.*,
+        (
+          SELECT COUNT(*)
+          FROM ${LocalDatabaseService.tableWorkItemPhotos} ph
+          WHERE ph.work_item_id = wi.id
+        ) AS photo_count
+      FROM ${LocalDatabaseService.tableWorkItems} wi
+      WHERE wi.project_id = ? AND $_ownedProjectClause
+      ORDER BY wi.created_at ASC
+      ''',
+      <Object?>[projectId, ownerId],
     );
-    return rows.map((row) => RabWorkItem.fromMap(row)).toList(growable: false);
+    return rows
+        .map(
+          (row) => RabWorkItem.fromMap(
+            row,
+            photoCount: _asInt(row['photo_count']),
+          ),
+        )
+        .toList(growable: false);
   }
 
   /// Memuat seluruh item pekerjaan dari semua proyek milik pengguna aktif.
@@ -59,13 +74,28 @@ class LocalWorkItemRepository {
     if (ownerId == null) return const <RabWorkItem>[];
 
     final database = await _databaseService.database;
-    final rows = await database.query(
-      LocalDatabaseService.tableWorkItems,
-      where: _ownedProjectClause,
-      whereArgs: <Object?>[ownerId],
-      orderBy: 'created_at ASC',
+    final rows = await database.rawQuery(
+      '''
+      SELECT wi.*,
+        (
+          SELECT COUNT(*)
+          FROM ${LocalDatabaseService.tableWorkItemPhotos} ph
+          WHERE ph.work_item_id = wi.id
+        ) AS photo_count
+      FROM ${LocalDatabaseService.tableWorkItems} wi
+      WHERE $_ownedProjectClause
+      ORDER BY wi.created_at ASC
+      ''',
+      <Object?>[ownerId],
     );
-    return rows.map((row) => RabWorkItem.fromMap(row)).toList(growable: false);
+    return rows
+        .map(
+          (row) => RabWorkItem.fromMap(
+            row,
+            photoCount: _asInt(row['photo_count']),
+          ),
+        )
+        .toList(growable: false);
   }
 
   /// Mencari satu item pekerjaan milik pengguna aktif.
@@ -74,13 +104,23 @@ class LocalWorkItemRepository {
     if (ownerId == null) return null;
 
     final database = await _databaseService.database;
-    final rows = await database.query(
-      LocalDatabaseService.tableWorkItems,
-      where: 'id = ? AND $_ownedProjectClause',
-      whereArgs: <Object?>[id, ownerId],
-      limit: 1,
+    final rows = await database.rawQuery(
+      '''
+      SELECT wi.*,
+        (
+          SELECT COUNT(*)
+          FROM ${LocalDatabaseService.tableWorkItemPhotos} ph
+          WHERE ph.work_item_id = wi.id
+        ) AS photo_count
+      FROM ${LocalDatabaseService.tableWorkItems} wi
+      WHERE wi.id = ? AND $_ownedProjectClause
+      LIMIT 1
+      ''',
+      <Object?>[id, ownerId],
     );
-    return rows.isEmpty ? null : RabWorkItem.fromMap(rows.first);
+    return rows.isEmpty
+        ? null
+        : RabWorkItem.fromMap(rows.first, photoCount: _asInt(rows.first['photo_count']));
   }
 
   /// Menambah item pekerjaan pada proyek milik pengguna aktif.
@@ -250,6 +290,12 @@ class LocalWorkItemRepository {
   }
 
   String _nowIso() => DateTime.now().toUtc().toIso8601String();
+
+  static int _asInt(Object? value) {
+    if (value is int) return value;
+    if (value is num) return value.toInt();
+    return int.tryParse(value?.toString() ?? '') ?? 0;
+  }
 
   String _newId(String prefix) {
     final bytes = List<int>.generate(12, (_) => _random.nextInt(256));

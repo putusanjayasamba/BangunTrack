@@ -86,8 +86,14 @@ void main() {
     expect(loaded.single.id, saved.id);
     expect(loaded.single.imageBytes, bytes);
 
+    final itemAfterAdd = await workItemRepo.findWorkItem(item.id);
+    expect(itemAfterAdd?.photoCount, 1);
+
     await photoRepo.deletePhoto(photoId: saved.id, workItemId: item.id);
     expect(await photoRepo.loadPhotos(item.id), isEmpty);
+
+    final itemAfterDelete = await workItemRepo.findWorkItem(item.id);
+    expect(itemAfterDelete?.photoCount, 0);
   });
 
   test('rejects empty/too-large photo and enforces ownership', () async {
@@ -140,5 +146,12 @@ void main() {
     expect(loaded, hasLength(1));
     expect(loaded.single.imageBytes, bytes);
     expect(loaded.single.resolvedFileName, 'persist.png');
+
+    final reopenedWorkItemRepo = LocalWorkItemRepository(
+      databaseService: dbService,
+      currentUserIdProvider: () => currentUserId,
+    );
+    final reloadedItem = await reopenedWorkItemRepo.findWorkItem(item.id);
+    expect(reloadedItem?.photoCount, 1);
   });
 }

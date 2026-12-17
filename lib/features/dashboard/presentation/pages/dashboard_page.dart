@@ -99,7 +99,7 @@ class _DashboardPageState extends State<DashboardPage> {
         volume: result.volume,
         unit: result.unit,
         unitPrice: result.unitPrice,
-        weightPercent: result.weightPercent,
+        weightPercent: 0,
       ),
       successMessage: 'Item "${result.name}" berhasil ditambahkan.',
     );
@@ -116,7 +116,7 @@ class _DashboardPageState extends State<DashboardPage> {
         volume: result.volume,
         unit: result.unit,
         unitPrice: result.unitPrice,
-        weightPercent: result.weightPercent,
+        weightPercent: 0,
       ),
       successMessage: 'Item "${result.name}" berhasil diperbarui.',
     );

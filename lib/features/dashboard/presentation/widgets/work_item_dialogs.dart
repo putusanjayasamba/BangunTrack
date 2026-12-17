@@ -8,13 +8,14 @@ class WorkItemFormValue {
     required this.volume,
     required this.unit,
     required this.unitPrice,
-    required this.weightPercent,
+    this.weightPercent = 0,
   });
 
   final String name;
   final double volume;
   final String unit;
   final double unitPrice;
+  /// Bobot dihitung otomatis dari nilai RAB item; nilai ini tidak dipakai.
   final double weightPercent;
 }
 
@@ -67,7 +68,6 @@ class _WorkItemFormDialogState extends State<_WorkItemFormDialog> {
   late final TextEditingController _volumeController;
   late final TextEditingController _unitController;
   late final TextEditingController _unitPriceController;
-  late final TextEditingController _weightController;
 
   @override
   void initState() {
@@ -81,9 +81,6 @@ class _WorkItemFormDialogState extends State<_WorkItemFormDialog> {
     _unitPriceController = TextEditingController(
       text: item != null ? item.unitPrice.round().toString() : '',
     );
-    _weightController = TextEditingController(
-      text: item != null ? item.weightPercent.round().toString() : '',
-    );
   }
 
   @override
@@ -92,7 +89,6 @@ class _WorkItemFormDialogState extends State<_WorkItemFormDialog> {
     _volumeController.dispose();
     _unitController.dispose();
     _unitPriceController.dispose();
-    _weightController.dispose();
     super.dispose();
   }
 
@@ -185,21 +181,36 @@ class _WorkItemFormDialogState extends State<_WorkItemFormDialog> {
                     },
                   ),
                   const SizedBox(height: 12),
-                  TextFormField(
-                    controller: _weightController,
-                    keyboardType: const TextInputType.numberWithOptions(
-                      decimal: true,
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: AppTheme.pageBackground,
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(color: AppTheme.borderNeutral),
                     ),
-                    decoration: const InputDecoration(
-                      labelText: 'Bobot Pekerjaan (%)',
+                    child: const Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Icon(
+                          Icons.auto_awesome_outlined,
+                          size: 18,
+                          color: AppTheme.primaryGreen,
+                        ),
+                        SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            'Bobot pekerjaan dihitung otomatis dari nilai RAB '
+                            '(volume × harga satuan) terhadap total RAB proyek.',
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: AppTheme.textSecondary,
+                              height: 1.4,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
-                    validator: (value) {
-                      final parsed = double.tryParse(value?.trim() ?? '');
-                      if (parsed == null || parsed < 0 || parsed > 100) {
-                        return 'Bobot harus antara 0 - 100.';
-                      }
-                      return null;
-                    },
                   ),
                 ],
               ),
@@ -221,7 +232,6 @@ class _WorkItemFormDialogState extends State<_WorkItemFormDialog> {
                 volume: double.parse(_volumeController.text.trim()),
                 unit: _unitController.text.trim(),
                 unitPrice: double.parse(_unitPriceController.text.trim()),
-                weightPercent: double.parse(_weightController.text.trim()),
               ),
             );
           },

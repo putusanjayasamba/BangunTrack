@@ -246,7 +246,7 @@ void main() {
         of: find.byType(AlertDialog),
         matching: find.byType(TextFormField),
       ),
-      findsNWidgets(5),
+      findsNWidgets(4),
     );
     await tester.tap(find.text('Batal').last);
     await tester.pumpAndSettle();

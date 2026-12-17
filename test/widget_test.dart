@@ -705,13 +705,20 @@ void main() {
     await tester.tap(find.text('Tambah Item'));
     await tester.pumpAndSettle();
 
-    await tester.enterText(find.byType(TextFormField).at(0), 'Pengecatan');
-    await tester.enterText(find.byType(TextFormField).at(1), '100');
-    await tester.enterText(find.byType(TextFormField).at(2), 'm²');
-    await tester.enterText(find.byType(TextFormField).at(3), '50000');
-    await tester.enterText(find.byType(TextFormField).at(4), '10');
+    final dialogFinder = find.byType(AlertDialog);
+    final dialogFields = find.descendant(
+      of: dialogFinder,
+      matching: find.byType(TextFormField),
+    );
+    expect(dialogFields, findsNWidgets(4));
+    expect(find.textContaining('Bobot pekerjaan dihitung otomatis'), findsOneWidget);
 
-    await tester.tap(find.text('Tambah'));
+    await tester.enterText(dialogFields.at(0), 'Pengecatan');
+    await tester.enterText(dialogFields.at(1), '100');
+    await tester.enterText(dialogFields.at(2), 'm²');
+    await tester.enterText(dialogFields.at(3), '50000');
+
+    await tester.tap(find.descendant(of: dialogFinder, matching: find.text('Tambah')));
     await tester.pumpAndSettle();
 
     expect(find.text('Pengecatan'), findsOneWidget);

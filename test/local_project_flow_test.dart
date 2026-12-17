@@ -162,11 +162,15 @@ void main() {
         of: dialogFinder,
         matching: find.byType(TextFormField),
       );
+      expect(dialogFields, findsNWidgets(4));
+      expect(
+        find.textContaining('Bobot pekerjaan dihitung otomatis'),
+        findsOneWidget,
+      );
       await tester.enterText(dialogFields.at(0), 'Pengecatan Dinding');
       await tester.enterText(dialogFields.at(1), '120');
-      await tester.enterText(dialogFields.at(2), 'mÂ²');
+      await tester.enterText(dialogFields.at(2), 'm²');
       await tester.enterText(dialogFields.at(3), '50000');
-      await tester.enterText(dialogFields.at(4), '25');
       await tester.tap(
         find.descendant(of: dialogFinder, matching: find.text('Tambah')),
       );
@@ -185,7 +189,7 @@ void main() {
       expect(rows, hasLength(1));
       expect(rows!.single['name'], 'Pengecatan Dinding');
       expect(rows.single['volume'], 120.0);
-      expect(rows.single['unit'], 'mÂ²');
+      expect(rows.single['unit'], 'm²');
       expect(rows.single['unit_price'], 50000.0);
       expect(rows.single['project_id'], project.id);
     },
