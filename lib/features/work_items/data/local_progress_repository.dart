@@ -1,7 +1,7 @@
 import 'dart:math';
 
 import 'package:progres_proyek_rab/core/services/local_database_service.dart';
-import 'package:progres_proyek_rab/features/dashboard/data/dashboard_models.dart';
+import 'package:progres_proyek_rab/models/dashboard_models.dart';
 import 'package:progres_proyek_rab/features/work_items/domain/progress_rules.dart';
 
 /// Hasil pembaruan progres yang sudah tersimpan di SQLite.

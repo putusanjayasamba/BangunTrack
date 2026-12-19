@@ -1,7 +1,7 @@
 import 'dart:math';
 
 import 'package:progres_proyek_rab/core/services/local_database_service.dart';
-import 'package:progres_proyek_rab/features/dashboard/data/dashboard_models.dart';
+import 'package:progres_proyek_rab/models/dashboard_models.dart';
 import 'package:sqflite_common/sqlite_api.dart';
 
 /// Repository item pekerjaan RAB berbasis SQLite lokal.

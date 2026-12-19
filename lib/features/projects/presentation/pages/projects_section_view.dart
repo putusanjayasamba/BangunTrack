@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:progres_proyek_rab/app/theme/app_theme.dart';
-import 'package:progres_proyek_rab/features/dashboard/data/dashboard_models.dart';
+import 'package:progres_proyek_rab/models/dashboard_models.dart';
 import 'package:progres_proyek_rab/features/dashboard/presentation/widgets/project_hero_banner.dart';
 import 'package:progres_proyek_rab/features/projects/presentation/widgets/project_card.dart';
 import 'package:progres_proyek_rab/features/projects/presentation/widgets/project_info_form_card.dart';

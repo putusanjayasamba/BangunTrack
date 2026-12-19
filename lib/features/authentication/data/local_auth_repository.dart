@@ -3,6 +3,7 @@ import 'dart:math';
 
 import 'package:progres_proyek_rab/core/services/local_database_service.dart';
 import 'package:progres_proyek_rab/features/authentication/data/auth_repository.dart';
+import 'package:progres_proyek_rab/models/auth_models.dart';
 import 'package:progres_proyek_rab/features/authentication/data/password_hasher.dart';
 import 'package:sqflite_common/sqlite_api.dart';
 

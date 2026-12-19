@@ -1,8 +1,8 @@
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:progres_proyek_rab/features/authentication/data/auth_repository.dart';
-import 'package:progres_proyek_rab/features/dashboard/data/dashboard_models.dart';
+import 'package:progres_proyek_rab/models/auth_models.dart';
+import 'package:progres_proyek_rab/models/dashboard_models.dart';
 
 void main() {
   group('ProjectSummary.toMap/fromMap', () {

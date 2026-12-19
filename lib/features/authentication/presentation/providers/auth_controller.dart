@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:progres_proyek_rab/features/authentication/data/auth_repository.dart';
+import 'package:progres_proyek_rab/models/auth_models.dart';
 
 /// Status autentikasi tingkat aplikasi.
 enum AuthStatus { initializing, unauthenticated, authenticated }

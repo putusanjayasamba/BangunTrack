@@ -3,7 +3,7 @@ import 'package:progres_proyek_rab/app/theme/app_theme.dart';
 import 'package:progres_proyek_rab/core/utils/currency_formatter.dart';
 import 'package:progres_proyek_rab/features/cost_realization/presentation/widgets/cost_transaction_form_card.dart';
 import 'package:progres_proyek_rab/features/cost_realization/presentation/widgets/cost_transaction_history_card.dart';
-import 'package:progres_proyek_rab/features/dashboard/data/dashboard_models.dart';
+import 'package:progres_proyek_rab/models/dashboard_models.dart';
 import 'package:progres_proyek_rab/features/dashboard/presentation/widgets/project_hero_banner.dart';
 
 /// Konten lengkap halaman Realisasi Biaya sesuai desain Figma Make.

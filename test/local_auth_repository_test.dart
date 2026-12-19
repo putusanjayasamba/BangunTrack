@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
 import 'package:progres_proyek_rab/core/services/local_database_service.dart';
-import 'package:progres_proyek_rab/features/authentication/data/auth_repository.dart';
+import 'package:progres_proyek_rab/models/auth_models.dart';
 import 'package:progres_proyek_rab/features/authentication/data/local_auth_repository.dart';
 import 'package:progres_proyek_rab/features/authentication/data/password_hasher.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';

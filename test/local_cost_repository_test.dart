@@ -5,7 +5,7 @@ import 'package:path/path.dart' as p;
 import 'package:progres_proyek_rab/core/services/local_database_service.dart';
 import 'package:progres_proyek_rab/features/cost_realization/data/local_cost_repository.dart';
 import 'package:progres_proyek_rab/features/cost_realization/domain/cost_rules.dart';
-import 'package:progres_proyek_rab/features/dashboard/data/dashboard_models.dart';
+import 'package:progres_proyek_rab/models/dashboard_models.dart';
 import 'package:progres_proyek_rab/features/projects/data/local_project_dashboard_repository.dart';
 import 'package:progres_proyek_rab/features/projects/data/local_project_repository.dart';
 import 'package:progres_proyek_rab/features/work_items/data/local_progress_repository.dart';

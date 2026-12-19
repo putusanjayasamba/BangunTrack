@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:progres_proyek_rab/app/theme/app_theme.dart';
-import 'package:progres_proyek_rab/features/authentication/data/auth_repository.dart';
+import 'package:progres_proyek_rab/models/auth_models.dart';
 
 /// Menu navigasi utama pada sidebar Dashboard BangunTrack.
 enum DashboardSection {

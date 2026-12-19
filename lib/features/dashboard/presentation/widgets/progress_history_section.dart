@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:progres_proyek_rab/app/theme/app_theme.dart';
 import 'package:progres_proyek_rab/core/utils/currency_formatter.dart';
-import 'package:progres_proyek_rab/features/dashboard/data/dashboard_models.dart';
+import 'package:progres_proyek_rab/models/dashboard_models.dart';
 
 /// Kartu Riwayat Perubahan Progres pada bagian bawah halaman Ringkasan Proyek.
 class ProgressHistorySection extends StatelessWidget {

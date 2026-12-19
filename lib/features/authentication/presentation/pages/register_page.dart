@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:progres_proyek_rab/app/theme/app_theme.dart';
 import 'package:progres_proyek_rab/core/utils/input_validators.dart';
 import 'package:progres_proyek_rab/features/authentication/data/auth_repository.dart';
+import 'package:progres_proyek_rab/models/auth_models.dart';
 import 'package:progres_proyek_rab/features/authentication/presentation/widgets/auth_feedback_banner.dart';
 import 'package:progres_proyek_rab/features/authentication/presentation/widgets/auth_shell.dart';
 import 'package:progres_proyek_rab/features/authentication/presentation/widgets/auth_text_field.dart';
