@@ -8,7 +8,9 @@ import 'package:progres_proyek_rab/features/authentication/data/auth_repository.
 import 'package:progres_proyek_rab/models/auth_models.dart';
 import 'package:progres_proyek_rab/models/dashboard_models.dart';
 import 'package:progres_proyek_rab/features/dashboard/data/dashboard_repository.dart';
+import 'package:progres_proyek_rab/features/dashboard/data/rab_calculations.dart';
 import 'package:progres_proyek_rab/features/dashboard/presentation/widgets/dashboard_sidebar.dart';
+import 'package:progres_proyek_rab/features/dashboard/presentation/widgets/rab_work_items_section.dart';
 import 'package:progres_proyek_rab/features/work_items/data/photo_picker_service.dart';
 
 final Uint8List _testPngBytes = Uint8List.fromList(<int>[
@@ -1210,5 +1212,134 @@ void main() {
     expect(entry.storagePath, 'u1/p1/w-1/foto.jpg');
     expect(entry.description, 'Rangka atap');
     expect(entry.imageUrl, 'https://example.com/signed.jpg');
+  });
+
+  testWidgets(
+      'RabWorkItemsSection shows Bobot Pekerjaan below Nilai RAB and Realisasi on mobile cards',
+      (WidgetTester tester) async {
+    final items = withComputedWeights(<RabWorkItem>[
+      const RabWorkItem(
+        id: 'w-1',
+        projectId: 'p-1',
+        name: 'Pondasi',
+        volume: 10,
+        unit: 'm³',
+        unitPrice: 125000,
+        weightPercent: 0,
+        progressPercent: 40,
+        realizationAmount: 500000,
+      ),
+      const RabWorkItem(
+        id: 'w-2',
+        projectId: 'p-1',
+        name: 'Dinding',
+        volume: 10,
+        unit: 'm²',
+        unitPrice: 875000,
+        weightPercent: 0,
+        progressPercent: 80,
+        realizationAmount: 7000000,
+      ),
+    ]);
+
+    expect(
+      items.fold<double>(0, (sum, item) => sum + item.weightPercent),
+      closeTo(100, 0.0001),
+    );
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SingleChildScrollView(
+            padding: const EdgeInsets.all(16),
+            child: Center(
+              child: SizedBox(
+                width: 360,
+                child: RabWorkItemsSection(
+                  items: items,
+                  onEdit: (_) {},
+                  onUpdateProgress: (_) {},
+                  onShowPhotos: (_) {},
+                  onDelete: (_) {},
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+    expect(find.text('Bobot Pekerjaan'), findsNWidgets(2));
+    expect(find.text('12.5%'), findsOneWidget);
+    expect(find.text('87.5%'), findsOneWidget);
+
+    final firstNilaiRabTop = tester.getTopLeft(find.text('Nilai RAB').first).dy;
+    final firstRealisasiTop = tester.getTopLeft(find.text('Realisasi').first).dy;
+    final firstBobotTop =
+        tester.getTopLeft(find.text('Bobot Pekerjaan').first).dy;
+    expect(firstBobotTop, greaterThan(firstNilaiRabTop));
+    expect(firstBobotTop, greaterThan(firstRealisasiTop));
+  });
+
+  testWidgets(
+      'RabWorkItemsSection shows computed weight percentages cleanly on desktop table',
+      (WidgetTester tester) async {
+    tester.view.physicalSize = const Size(1440, 1100);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    final items = withComputedWeights(<RabWorkItem>[
+      const RabWorkItem(
+        id: 'w-1',
+        projectId: 'p-1',
+        name: 'Pondasi',
+        volume: 10,
+        unit: 'm³',
+        unitPrice: 125000,
+        weightPercent: 0,
+        progressPercent: 40,
+        realizationAmount: 500000,
+      ),
+      const RabWorkItem(
+        id: 'w-2',
+        projectId: 'p-1',
+        name: 'Dinding',
+        volume: 10,
+        unit: 'm²',
+        unitPrice: 875000,
+        weightPercent: 0,
+        progressPercent: 80,
+        realizationAmount: 7000000,
+      ),
+    ]);
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SingleChildScrollView(
+            padding: const EdgeInsets.all(16),
+            child: SizedBox(
+              width: 1100,
+              child: RabWorkItemsSection(
+                items: items,
+                onEdit: (_) {},
+                onUpdateProgress: (_) {},
+                onShowPhotos: (_) {},
+                onDelete: (_) {},
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+    expect(find.text('Bobot'), findsOneWidget);
+    expect(find.text('12.5%'), findsOneWidget);
+    expect(find.text('87.5%'), findsOneWidget);
   });
 }

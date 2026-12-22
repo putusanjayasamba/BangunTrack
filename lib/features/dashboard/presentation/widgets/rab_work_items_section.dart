@@ -175,7 +175,7 @@ class _DesktopRabTable extends StatelessWidget {
                 ),
                 Expanded(
                   flex: 8,
-                  child: _CellText('${item.weightPercent.round()}%'),
+                  child: _CellText(_formatWeight(item.weightPercent)),
                 ),
                 Expanded(
                   flex: 8,
@@ -323,28 +323,53 @@ class _MobileRabList extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 14),
-              Wrap(
-                spacing: 16,
-                runSpacing: 10,
-                children: [
-                  _MobileMetric(
-                    label: 'Volume',
-                    value: '${CurrencyFormatter.formatQuantity(item.volume)} ${item.unit}',
-                  ),
-                  _MobileMetric(
-                    label: 'Harga Satuan',
-                    value: CurrencyFormatter.formatIdr(item.unitPrice),
-                  ),
-                  _MobileMetric(
-                    label: 'Nilai RAB',
-                    value: CurrencyFormatter.formatIdr(item.rabValue),
-                  ),
-                  _MobileMetric(
-                    label: 'Realisasi',
-                    value: CurrencyFormatter.formatIdr(item.realizationAmount),
-                    highlightWarning: item.isOverBudget,
-                  ),
-                ],
+              LayoutBuilder(
+                builder: (context, constraints) {
+                  final metricWidth = constraints.maxWidth >= 640
+                      ? (constraints.maxWidth - 48) / 4
+                      : (constraints.maxWidth - 16) / 2;
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Wrap(
+                        spacing: 16,
+                        runSpacing: 10,
+                        children: [
+                          _MobileMetric(
+                            width: metricWidth,
+                            label: 'Volume',
+                            value:
+                                '${CurrencyFormatter.formatQuantity(item.volume)} ${item.unit}',
+                          ),
+                          _MobileMetric(
+                            width: metricWidth,
+                            label: 'Harga Satuan',
+                            value: CurrencyFormatter.formatIdr(item.unitPrice),
+                          ),
+                          _MobileMetric(
+                            width: metricWidth,
+                            label: 'Nilai RAB',
+                            value: CurrencyFormatter.formatIdr(item.rabValue),
+                          ),
+                          _MobileMetric(
+                            width: metricWidth,
+                            label: 'Realisasi',
+                            value: CurrencyFormatter.formatIdr(
+                              item.realizationAmount,
+                            ),
+                            highlightWarning: item.isOverBudget,
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 10),
+                      _MobileMetric(
+                        width: metricWidth,
+                        label: 'Bobot Pekerjaan',
+                        value: _formatWeight(item.weightPercent),
+                      ),
+                    ],
+                  );
+                },
               ),
               const SizedBox(height: 14),
               Row(
@@ -452,17 +477,19 @@ class _MobileMetric extends StatelessWidget {
   const _MobileMetric({
     required this.label,
     required this.value,
+    this.width = 145,
     this.highlightWarning = false,
   });
 
   final String label;
   final String value;
+  final double width;
   final bool highlightWarning;
 
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      width: 145,
+      width: width,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -488,6 +515,15 @@ class _MobileMetric extends StatelessWidget {
       ),
     );
   }
+}
+
+String _formatWeight(double weightPercent) {
+  if (!weightPercent.isFinite) return '0%';
+  final roundedOneDecimal = (weightPercent * 10).round() / 10;
+  if (roundedOneDecimal == roundedOneDecimal.roundToDouble()) {
+    return '${roundedOneDecimal.round()}%';
+  }
+  return '${roundedOneDecimal.toStringAsFixed(1)}%';
 }
 
 class _TableHeaderText extends StatelessWidget {
