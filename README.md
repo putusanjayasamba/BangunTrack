@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/icons/banguntrack_launcher.svg" width="96" alt="Logo BangunTrack" />
+</p>
+
 # BangunTrack (`progres_proyek_rab`)
 
 **Nama:** Putu Sanjaya Samba  
