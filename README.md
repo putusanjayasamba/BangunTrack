@@ -71,3 +71,57 @@ Untuk menjalankan unit test aturan bisnis secara langsung (tanpa database):
 ```bash
 flutter test test/cost_rules_test.dart test/progress_rules_test.dart test/rab_calculations_test.dart test/model_serialization_test.dart
 ```
+
+## Screenshot Aplikasi
+
+Seluruh screenshot berikut diambil langsung dari aplikasi **BangunTrack** yang berjalan pada perangkat Android.
+
+### A. Halaman Utama
+
+| 1. Halaman Login | 2. Halaman Register |
+| :---: | :---: |
+| ![Halaman Login](screenshots/01-Login.jpeg) | ![Halaman Register](screenshots/02-Register.jpeg) |
+| Form **Masuk ke BangunTrack** dengan input email, kata sandi (toggle *Lihat*), tombol **Masuk ke Dashboard**, dan tautan **Daftar sekarang**. | Form **Buat Workspace Anda** dengan input nama lengkap, email, kata sandi (minimal 8 karakter), konfirmasi kata sandi, dan tombol **Buat Akun**. |
+
+| 3. Dashboard | 4. Daftar Proyek |
+| :---: | :---: |
+| ![Dashboard](screenshots/03-Dashboard.jpeg) | ![Daftar Proyek](<screenshots/04-Data Proyek.jpeg>) |
+| Halaman **Ringkasan Proyek** menampilkan sapaan pengguna, kartu banner proyek aktif (`PRJ-001 · Pembangunan Ruang Kelas`, progres `65%`), dan KPI anggaran serta realisasi. | Halaman **Proyek** dengan tombol **+ Tambah Proyek**, ringkasan progres proyek aktif, dan kartu **Daftar Proyek** beserta penanda status aktif. |
+
+| 5. Item Pekerjaan dan RAB | 6. Halaman Realisasi Biaya |
+| :---: | :---: |
+| ![Item Pekerjaan dan RAB](<screenshots/05-Item Pekerjaan & RAB.jpeg>) | ![Halaman Realisasi Biaya](<screenshots/06-Realisasi Biaya.jpeg>) |
+| Halaman **Item Pekerjaan** dengan tombol **+ Tambah Item**, banner progres proyek aktif, dan daftar rincian pekerjaan RAB. | Halaman **Realisasi Biaya** menampilkan ringkasan **Total Realisasi Biaya** (`Rp68.000.000` dari `Rp100.000.000` / `68%`), banner proyek aktif, dan bagian **Catat Transaksi**. |
+
+### B. Bukti Fitur Wajib
+
+| 7. Tambah Proyek | 8. Tambah Item Pekerjaan |
+| :---: | :---: |
+| ![Tambah Proyek](<screenshots/07-Tambah Proyek.jpeg>) | ![Tambah Item Pekerjaan](<screenshots/08-Tambah Item Pekerjaan.jpeg>) |
+| Dialog **Tambah Proyek Baru** berisi input nama proyek, kode proyek (`PRJ-002`), lokasi, pemilih tanggal mulai, dan deskripsi proyek. | Dialog **Tambah Item Pekerjaan** berisi input nama pekerjaan, volume, satuan, harga satuan (`Rp`), serta catatan perhitungan bobot otomatis. |
+
+| 9. Edit Item Pekerjaan | 10. Update Progres Pekerjaan |
+| :---: | :---: |
+| ![Edit Item Pekerjaan](<screenshots/09-Edit Item Pekerjaan.jpeg>) | ![Update Progres Pekerjaan](<screenshots/10-Update Progres.jpeg>) |
+| Dialog **Edit Item Pekerjaan** (`pondasi`) untuk mengubah nama, volume, satuan, dan harga satuan dengan pembaruan bobot otomatis. | Dialog **Update Progres — pondasi** berisi input persentase progres (`100%`), realisasi biaya (`Rp50.000.000`), dan catatan opsional. |
+
+| 11. Hapus Item Pekerjaan | 12. Catat Transaksi Biaya |
+| :---: | :---: |
+| ![Hapus Item Pekerjaan](<screenshots/12-Hapus Item.jpeg>) | ![Catat Transaksi Biaya](<screenshots/13-Catat Transaksi.jpeg>) |
+| Dialog konfirmasi **Hapus Item Pekerjaan** sebelum menghapus item (`pondasi`) dari daftar RAB. | Formulir **Catat Transaksi** dengan pilihan dropdown item pekerjaan, tanggal transaksi, keterangan, dan **Riwayat Transaksi** (`Total: Rp68.000.000`). |
+
+| 13. Peringatan Realisasi Biaya Melebihi Batas | 14. Validasi Progres Tidak Boleh Menurun |
+| :---: | :---: |
+| ![Peringatan Realisasi Biaya Melebihi Batas](<screenshots/14-Peringatan Realisasi biaya Melebihi Progres.jpeg>) | ![Validasi Progres Tidak Boleh Menurun](screenshots/15-progres-menurun-ditolak.jpeg) |
+| Kartu **Peringatan Biaya** (`1 Item`) dan banner **Perhatian: Realisasi biaya melampaui progres** pada `Pekerjaan Dinding` (kelebihan `Rp3.000.000` dari batas `50% × Rp30.000.000`). | Notifikasi error `Progres tidak dapat diturunkan dari 100 menjadi 90.` saat mencoba menurunkan progres item `pondasi`. |
+
+| 15. Logout | 16. Daftar Item Pekerjaan |
+| :---: | :---: |
+| ![Logout](screenshots/16-Logout.jpeg) | ![Daftar Item Pekerjaan](<screenshots/17-daftar item pekerjaan.jpeg>) |
+| Menu popover **Akun Terdaftar** (`Made Manuwijaya`, `made@gmail.com`) dengan tombol **Keluar** untuk keluar dari sesi pengguna. | Daftar kartu **Item Pekerjaan RAB** lengkap dengan volume, harga satuan, nilai RAB, realisasi, serta **Bobot Pekerjaan** (`50%` pada `pondasi` dan `30%` pada `Pekerjaan Dinding`). |
+
+### C. Fitur Bonus
+
+| Dokumentasi Foto per Item Pekerjaan | Keterangan |
+| :---: | :--- |
+| ![Dokumentasi Foto per Item Pekerjaan](<screenshots/11-Dokumentasi Foto.jpeg>) | Dialog **Dokumentasi · pondasi** sebagai fitur bonus untuk memilih foto dari galeri atau mengambil foto kamera, menambahkan keterangan opsional, melihat daftar foto tersimpan beserta status unggah, dan menghapus dokumentasi foto per item pekerjaan. |
