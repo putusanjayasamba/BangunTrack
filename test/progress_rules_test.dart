@@ -60,6 +60,20 @@ void main() {
     });
 
     test('rejects decreasing progress transitions', () {
+      // Contoh uji halaman UAS: progres dinding 50% diubah ke 40% ditolak.
+      expect(
+        () => ProgressRules.validateTransition(
+          currentProgress: 50,
+          newProgress: 40,
+        ),
+        throwsA(
+          isA<StateError>().having(
+            (e) => e.message,
+            'message',
+            allOf(contains('50'), contains('40')),
+          ),
+        ),
+      );
       expect(
         () => ProgressRules.validateTransition(
           currentProgress: 50,

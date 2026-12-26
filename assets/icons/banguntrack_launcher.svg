@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <!-- Ikon aplikasi BangunTrack: logo BangunTrack di atas latar putih -->
+  <rect width="100" height="100" fill="#FFFFFF"/>
+  <g transform="translate(18 18) scale(0.64)">
+    <path d="M 50,8 L 92,41 L 84,41 L 84,89 Q 84,93 78,93 L 22,93 Q 16,93 16,89 L 16,41 L 8,41 Z" fill="#A3E635"/>
+    <g fill="#122B22">
+      <rect x="27.00" y="66.00" width="10.00" height="18.00" rx="1.20"/>
+      <rect x="44.00" y="56.00" width="10.00" height="28.00" rx="1.20"/>
+      <rect x="61.00" y="45.00" width="10.00" height="39.00" rx="1.20"/>
+    </g>
+    <polyline points="20.00,79.00 52.00,57.00 63.00,63.00 86.00,34.00" fill="none" stroke="#122B22" stroke-width="13.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 93.00,27.00 L 77.00,31.00 L 89.00,43.00 Z" fill="#122B22" stroke="#122B22" stroke-width="4" stroke-linejoin="round"/>
+    <polyline points="20.00,79.00 52.00,57.00 63.00,63.00 86.00,34.00" fill="none" stroke="#FFFFFF" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 93.00,27.00 L 77.00,31.00 L 89.00,43.00 Z" fill="#FFFFFF"/>
+  </g>
+</svg>
