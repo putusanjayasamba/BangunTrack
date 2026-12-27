@@ -2,24 +2,49 @@
   <img src="assets/icons/banguntrack_launcher.svg" width="96" alt="Logo BangunTrack" />
 </p>
 
-# BangunTrack — Aplikasi Tracking Progres Proyek & RAB
+# BangunTrack (`progres_proyek_rab`)
 
-Proyek **UAS Pemrograman Mobile (IF23P1903)** — aplikasi Flutter Android untuk kontraktor kecil memantau progres pekerjaan dan biaya terhadap RAB: data proyek, item pekerjaan RAB, update progres per item, pencatatan realisasi biaya per item, ringkasan progres & peringatan biaya, serta dokumentasi foto per item (fitur bonus).
-
-Seluruh data tersimpan lokal di perangkat (SQLite `banguntrack.db`). Tidak ada backend.
+Aplikasi Flutter untuk memantau proyek konstruksi, item pekerjaan Rencana Anggaran Biaya (RAB), progres fisik, realisasi biaya, dan dokumentasi foto pekerjaan secara lokal menggunakan SQLite.
 
 ## Identitas
 
 | Item | Keterangan |
-|---|---|
+| :--- | :--- |
 | **Nama** | Putu Sanjaya Samba |
 | **NIM** | 2401020087 |
-| **Mata kuliah** | Pemrograman Mobile (IF23P1903) — UAS |
-| **Judul aplikasi** | BangunTrack — Aplikasi Tracking Progres Proyek & Realisasi Biaya RAB |
-| **Repository GitHub** | <https://github.com/putusanjayasamba/BangunTrack> |
-| **APK release** | `build/app/outputs/flutter-apk/app-release.apk` (54,6 MB) · SHA-256 `8364F7417C28DD329BD5EBE915BF256A03C170BE662B031CE5A3A319D18DEA83` |
-| **Video demo Loom** |  |
-| **Panduan mencoba APK** | [Panduan mencoba APK](#panduan-mencoba-apk) — cara pasang APK + alur uji langkah demi langkah beserta hasil yang diharapkan |
+| **Kelas** | IF PAGI3 |
+| **Mata kuliah** | Pemrograman Mobile (IF23P1903) ? UAS |
+| **Judul aplikasi** | BangunTrack ? Aplikasi Tracking Progres Proyek & Realisasi Biaya RAB |
+| **APK release** | `build/app/outputs/flutter-apk/app-release.apk` (54,6 MB) ? SHA-256 `8364F7417C28DD329BD5EBE915BF256A03C170BE662B031CE5A3A319D18DEA83` |
+
+## Fitur
+
+### Autentikasi lokal
+- Registrasi akun (nama lengkap, email, kata sandi minimal 8 karakter, konfirmasi kata sandi), login, logout, dan pemulihan sesi otomatis.
+- Kata sandi disimpan sebagai hash **PBKDF2** di database lokal (`lib/features/authentication/data/password_hasher.dart`).
+- Validasi email, kata sandi, dan konfirmasi dengan pesan error yang jelas.
+
+### Data proyek
+- Tambah, lihat, ubah, dan hapus proyek beserta kode proyek, lokasi, tanggal mulai, dan deskripsi.
+- Pilih proyek aktif yang menjadi konteks dashboard, item pekerjaan, dan realisasi biaya.
+
+### Item pekerjaan & RAB
+- CRUD item pekerjaan: nama, volume, satuan, dan harga satuan.
+- Nilai item (`volume ? harga satuan`), total RAB, dan bobot pekerjaan (%) dihitung otomatis, tidak disimpan sebagai kolom terpisah.
+
+### Update progres & dokumentasi foto (bonus)
+- Update progres per item (`0?100%`) beserta catatan opsional dan riwayat perubahan (terbaru lebih dulu).
+- Validasi rentang `0?100` dan larangan penurunan progres terhadap nilai sebelumnya.
+- Dokumentasi foto per item pekerjaan: pilih dari galeri atau ambil lewat kamera (`image_picker`), tambahkan keterangan, lihat daftar foto tersimpan, dan hapus foto.
+
+### Realisasi biaya & peringatan
+- Catat transaksi realisasi biaya per item (nominal, tanggal, keterangan) dan tampilkan riwayat transaksi.
+- Hitung total realisasi per item/proyek dan tampilkan banner peringatan bila realisasi melebihi `nilai item ? progres item`, lengkap dengan selisih kelebihannya.
+
+### Tampilan & navigasi
+- Navigasi berbasis `Navigator` dengan 6 rute bernama: login, register, dashboard, data proyek, item pekerjaan, dan realisasi biaya.
+- Responsif: navigasi bawah pada layar ponsel dan sidebar pada layar lebar.
+- Tampilan untuk data kosong, sedang memuat (`CircularProgressIndicator`), dan error (pesan spesifik + tombol coba lagi).
 
 ## Screenshot Aplikasi
 
@@ -75,79 +100,16 @@ Seluruh screenshot berikut diambil langsung dari aplikasi **BangunTrack** yang b
 | :---: | :--- |
 | ![Dokumentasi Foto per Item Pekerjaan](<screenshots/11-Dokumentasi Foto.jpeg>) | Dialog **Dokumentasi · pondasi** sebagai fitur bonus untuk memilih foto dari galeri atau mengambil foto kamera, menambahkan keterangan opsional, melihat daftar foto tersimpan beserta status unggah, dan menghapus dokumentasi foto per item pekerjaan. |
 
-## Fitur
-
-### Autentikasi lokal
-- Registrasi akun (nama lengkap, email, kata sandi minimal 8 karakter, konfirmasi kata sandi), login, logout, dan pemulihan sesi otomatis.
-- Kata sandi disimpan sebagai hash **PBKDF2** di database lokal (`lib/features/authentication/data/password_hasher.dart`).
-- Validasi email, kata sandi, dan konfirmasi dengan pesan error yang jelas.
-
-### Data proyek
-- Tambah, lihat, ubah, dan hapus proyek beserta kode proyek, lokasi, tanggal mulai, dan deskripsi.
-- Pilih proyek aktif yang menjadi konteks dashboard, item pekerjaan, dan realisasi biaya.
-
-### Item pekerjaan & RAB
-- CRUD item pekerjaan: nama, volume, satuan, dan harga satuan.
-- Nilai item (`volume × harga satuan`), total RAB, dan bobot pekerjaan (%) dihitung otomatis, tidak disimpan sebagai kolom terpisah.
-
-### Update progres & dokumentasi foto (bonus)
-- Update progres per item (`0–100%`) beserta catatan opsional dan riwayat perubahan (terbaru lebih dulu).
-- Validasi rentang `0–100` dan larangan penurunan progres terhadap nilai sebelumnya.
-- Dokumentasi foto per item pekerjaan: pilih dari galeri atau ambil lewat kamera (`image_picker`), tambahkan keterangan, lihat daftar foto tersimpan, dan hapus foto.
-
-### Realisasi biaya & peringatan
-- Catat transaksi realisasi biaya per item (nominal, tanggal, keterangan) dan tampilkan riwayat transaksi.
-- Hitung total realisasi per item/proyek dan tampilkan banner peringatan bila realisasi melebihi `nilai item × progres item`, lengkap dengan selisih kelebihannya.
-
-### Tampilan & navigasi
-- Navigasi berbasis `Navigator` dengan 6 rute bernama: login, register, dashboard, data proyek, item pekerjaan, dan realisasi biaya.
-- Responsif: navigasi bawah pada layar ponsel dan sidebar pada layar lebar.
-- Tampilan untuk data kosong, sedang memuat (`CircularProgressIndicator`), dan error (pesan spesifik + tombol coba lagi).
-
-## Aturan bisnis (sesuai spesifikasi UAS)
-
-Implementasi aturan bisnis berada di kelas/fungsi Dart murni tanpa widget:
-
-- `lib/models/dashboard_models.dart` → `RabWorkItem.rabValue`: **nilai item = volume × harga satuan**.
-- `lib/features/dashboard/data/rab_calculations.dart` → `withComputedWeights`: **total RAB = Σ nilai semua item**; **bobot item = nilai item / total RAB**.
-- `lib/features/dashboard/data/rab_calculations.dart` → `metricsFromItems`: **progres proyek = Σ (bobot item × progres item)**.
-- `lib/features/work_items/domain/progress_rules.dart` → `ProgressRules`: **progres item 0–100% dan tidak boleh turun**.
-- `lib/features/cost_realization/domain/cost_rules.dart` → `CostRules.progressBudgetLimit` & `isOverBudget`: **peringatan jika realisasi biaya item > nilai item × progres item**.
-
-Contoh uji dari halaman UAS (semuanya masuk ke `test/`):
-- Pondasi `50 m³ × Rp1.000.000`, dinding `200 m² × Rp150.000`, atap `100 m² × Rp200.000` → total RAB **Rp100.000.000** (bobot 50% / 30% / 20%) — `test/rab_calculations_test.dart`.
-- Pondasi `100%`, dinding `50%`, atap `0%` → progres proyek **65%** — `test/rab_calculations_test.dart`.
-- Dinding progres `50%` dengan realisasi `Rp18.000.000` → **muncul peringatan** (batas `Rp15.000.000`, kelebihan `Rp3.000.000`) — `test/cost_rules_test.dart`.
-- Progres dinding diubah `50% → 40%` → **ditolak** — `test/progress_rules_test.dart`.
-
-## Kepatuhan terhadap ketentuan UAS
-
-| No | Ketentuan | Implementasi / bukti |
-|---|---|---|
-| 1 | Flutter stable terbaru + Dart 3 | Flutter 3.47.7 (channel stable) / Dart 3.13.5; `environment: sdk: ^3.13.5` di `pubspec.yaml` |
-| 2 | Minimal 4 layar saling terhubung (Navigator/`go_router`) | 6 rute bernama `Navigator` di `lib/app/routes.dart`: login, register, dashboard, projects, work items, cost realization |
-| 3 | Model data utama memiliki `fromMap` / `toMap` | `AuthUserInfo`, `ProjectSummary`, `RabWorkItem`, `CostTransactionEntry`, `WorkItemPhotoEntry`, `ProgressHistoryEntry` di `lib/models/` |
-| 4 | Penyimpanan lokal persisten | `sqflite`: `banguntrack.db` (7 tabel) lewat `lib/core/services/local_database_service.dart`; data tetap ada setelah aplikasi ditutup |
-| 5 | CRUD entitas utama | Proyek & item pekerjaan: Create, Read, Update, Delete lewat dialog/form + repository; foto & transaksi biaya juga dapat ditambah/dilihat/dihapus |
-| 6 | Setiap form memiliki validasi + pesan error jelas | `lib/core/utils/input_validators.dart` + validator di tiap form; aturan bisnis melempar `StateError` dengan pesan spesifik (mis. `Progres tidak dapat diturunkan dari 50 menjadi 40.`) |
-| 7 | State management Provider/Riverpod/Bloc | **Provider** (`provider: ^6.1.6`): `AuthController` & `DashboardController` (`ChangeNotifier`), dipasang lewat `ChangeNotifierProvider` di `lib/app/app.dart` |
-| 8 | Logika dipisah dari UI; minimal folder `models`, `services`/`logic`, `screens`, `widgets` | `lib/models/`, `lib/core/services/` + `lib/features/*/data/`, `lib/features/*/domain/`, `lib/features/*/presentation/pages/`, `lib/features/*/presentation/widgets/`; rumus aturan bisnis tidak berada di widget |
-| 9 | Aturan bisnis sebagai fungsi/kelas Dart biasa tanpa widget + minimal 5 unit test di `test/` | `CostRules`, `ProgressRules`, `withComputedWeights`, `metricsFromItems` murni Dart; **19 unit test aturan bisnis** + 8 unit test serialisasi model; total **124 pengujian lulus** |
-| 10 | Tampilan kosong, memuat, dan error | Empty state pada daftar proyek/item/riwayat, `CircularProgressIndicator` saat memuat, `DashboardController.loadError` + tampilan error dengan tombol muat ulang |
-| 11 | `flutter analyze` tanpa error | Hasil verifikasi terakhir: **No issues found!** |
-
-## Menjalankan
+## Cara Menjalankan
 
 Prasyarat: Flutter SDK (channel stable, Dart 3) dan Android SDK/perangkat atau emulator.
 
 ```bash
 flutter pub get
-flutter analyze
-flutter test
 flutter run
 ```
 
-Build APK release:
+Build APK release Android:
 
 ```bash
 flutter build apk --release
@@ -155,44 +117,14 @@ flutter build apk --release
 adb install -r build/app/outputs/flutter-apk/app-release.apk
 ```
 
-Catatan build:
-- Folder `android/` sudah tersedia di repo (tidak perlu `flutter create` lagi).
-- Build release memakai debug signing key bawaan template Flutter (cukup untuk UAS).
-- APK release: 57.259.894 byte (54,6 MB), SHA-256 `8364F7417C28DD329BD5EBE915BF256A03C170BE662B031CE5A3A319D18DEA83`.
-
-## Panduan mencoba APK
-
-1. **Pasang APK**: salin `app-release.apk` ke HP lalu buka, atau jalankan `adb install -r build/app/outputs/flutter-apk/app-release.apk`. Uninstall versi lama terlebih dahulu bila ikon lama masih tampil.
-2. **Buat akun**: register dengan nama, email, kata sandi (minimal 8 karakter), dan konfirmasi kata sandi; lalu masuk ke dashboard.
-3. **Tambah proyek** (Data Proyek → `+ Tambah Proyek`): isi nama, kode, lokasi, dan tanggal mulai; jadikan proyek aktif.
-4. **Tambah 3 item RAB** (Item Pekerjaan → `+ Tambah Item`):
-   - `Pondasi`: volume `50`, satuan `m3`, harga satuan `1000000` → nilai `Rp50.000.000`
-   - `Dinding`: volume `200`, satuan `m2`, harga satuan `150000` → nilai `Rp30.000.000`
-   - `Atap`: volume `100`, satuan `m2`, harga satuan `200000` → nilai `Rp20.000.000`
-   - Total RAB harus **`Rp100.000.000`** dengan bobot `50% / 30% / 20%`.
-5. **Update progres**: Pondasi `100%`, Dinding `50%`, Atap `0%` → progres proyek di dashboard harus **`65%`**.
-6. **Catat realisasi biaya** (Realisasi Biaya → `Catat Transaksi`): pilih `Dinding`, nominal `18000000` → muncul **peringatan biaya** (batas `Rp15.000.000`, kelebihan `Rp3.000.000`).
-7. **Uji validasi progres**: coba ubah progres `Dinding` dari `50%` ke `40%` → ditolak dengan pesan `Progres tidak dapat diturunkan dari 50 menjadi 40.`
-8. **Bonus foto**: buka dokumentasi foto pada sebuah item, pilih/ambil foto, simpan, lalu coba hapus.
-9. **Uji persistensi**: logout, tutup aplikasi, buka lagi, dan login → seluruh proyek, item, progres, transaksi, dan foto tetap ada.
-
-## Pengujian
+Analisis & pengujian:
 
 ```bash
+flutter analyze
 flutter test
-# 00:59 +124: All tests passed!
 ```
 
-Total **124 pengujian lulus**, di antaranya:
-
-- `test/rab_calculations_test.dart` — 6 unit test: bobot proporsional dari `volume × harga satuan` (Pondasi/Dinding/Atap → 50/30/20), progres proyek tertimbang (`65%`), pengelompokan per proyek, dan kasus total RAB nol.
-- `test/progress_rules_test.dart` — 6 unit test: rentang `0–100`, transaksi naik/tetap diperbolehkan, penolakan penurunan (termasuk `50% → 40%` sesuai contoh UAS), dan pemulihan data progres rusak.
-- `test/cost_rules_test.dart` — 7 unit test: validasi nominal, batas `(progress / 100) × nilai item`, peringatan realisasi `Rp18.000.000` pada Dinding `50%`, dan selisih kelebihan `Rp3.000.000`.
-- `test/model_serialization_test.dart` — 8 unit test pemetaan `fromMap` / `toMap` seluruh model.
-- `test/local_*_test.dart` & `test/dashboard_repository_test.dart` — unit test repository SQLite: CRUD proyek/item/biaya/progres/foto, aturan bisnis di level repository, dan persistensi setelah database dibuka ulang.
-- `test/widget_test.dart`, `test/local_project_flow_test.dart`, `test/local_auth_flow_test.dart`, `test/responsive_layout_test.dart` — widget & alur test: form, navigasi, login/register/logout, error tampilan, dan tata letak ponsel 360–390 px.
-
-## Struktur
+## Struktur Kode
 
 ```text
 lib/
@@ -226,15 +158,61 @@ test/                           15 berkas unit test & widget test (124 pengujian
 android/ ios/ web/ macos/ windows/   konfigurasi & ikon launcher tiap platform
 ```
 
-## Database & migrasi
+Pemetaan folder terhadap kebutuhan UAS: `models` ? `lib/models/`; `services/logic` ? `lib/core/services/` + `lib/features/*/data/` + `lib/features/*/domain/`; `screens` ? `lib/features/*/presentation/pages/`; `widgets` ? `lib/features/*/presentation/widgets/`.
 
-- Satu database lokal `banguntrack.db` (`schemaVersion = 1`) dengan 7 tabel: `users`, `app_session`, `projects`, `work_items`, `cost_transactions`, `progress_history`, `work_item_photos`.
-- Seluruh foreign key memakai `ON DELETE CASCADE` dan `PRAGMA foreign_keys = ON` dijalankan pada setiap koneksi.
-- Nilai turunan (bobot item, total realisasi, jumlah foto, metrik proyek) tidak disimpan, melainkan dihitung dari tabel terkait agar tidak pernah tidak konsisten.
-- Menghapus data aplikasi akan menghapus akun lokal beserta seluruh data proyek pada perangkat tersebut.
+## Rumus Perhitungan
 
-## Catatan implementasi
+Aturan bisnis inti diimplementasikan sebagai fungsi/kelas Dart murni (tanpa widget):
 
-- **Ikon aplikasi**: logo BangunTrack diambil langsung dari geometri `BangunTrackLogoPainter` (`lib/features/dashboard/presentation/widgets/dashboard_sidebar.dart`) dengan warna `AppTheme` (`#A3E635` & `#122B22`) di atas latar putih. Panah putih diberi garis tepi hijau gelap agar tetap terbaca di latar putih. Sumber vektor ada di `assets/icons/banguntrack_launcher.svg` dan seluruh ukuran ikon (Android, iOS, web, macOS, Windows) dihasilkan oleh `tools/generate_launcher_icons.py`.
-- `README.md`, `assets/icons/`, `screenshots/`, dan `tools/` tidak memengaruhi APK; APK release di atas adalah build final dari kode pada commit terakhir.
-- Foto dokumentasi dipilih melalui `image_picker` (galeri atau kamera) dan berkasnya disimpan lokal pada perangkat.
+- **Nilai item** = `volume ? harga satuan` (`RabWorkItem.rabValue`, `lib/models/dashboard_models.dart`).
+- **Total RAB** = `? nilai semua item` (`withComputedWeights`, `lib/features/dashboard/data/rab_calculations.dart`).
+- **Bobot item (%)** = `(nilai item / total RAB) ? 100` (`withComputedWeights`).
+- **Progres proyek (%)** = `? (bobot item ? progres item) / 100` (`metricsFromItems`).
+- **Batas realisasi wajar** = `(progres item / 100) ? nilai item` (`CostRules.progressBudgetLimit`, `lib/features/cost_realization/domain/cost_rules.dart`).
+- **Peringatan biaya** muncul bila `realisasi > batas realisasi wajar` (`CostRules.isOverBudget`); kelebihan = `realisasi ? batas realisasi wajar`.
+- **Validasi progres**: nilai harus `0?100` dan tidak boleh turun dari progres sebelumnya (`ProgressRules`, `lib/features/work_items/domain/progress_rules.dart`).
+
+Contoh uji (sesuai halaman UAS): Pondasi `50 m3 ? Rp1.000.000`, Dinding `200 m2 ? Rp150.000`, Atap `100 m2 ? Rp200.000` ? total RAB `Rp100.000.000` (bobot 50/30/20). Progres 100/50/0% ? progres proyek `65%`. Dinding progres 50% dengan realisasi `Rp18.000.000` ? peringatan (batas `Rp15.000.000`, kelebihan `Rp3.000.000`). Progres Dinding `50% ? 40%` ditolak.
+
+## Pengujian
+
+```bash
+flutter test
+# 00:59 +124: All tests passed!
+```
+
+Total **124 pengujian lulus** (unit test model/aturan bisnis/repository + widget test alur):
+
+- `test/rab_calculations_test.dart` ? bobot dari `volume ? harga satuan`, total RAB `Rp100.000.000`, progres proyek `65%`.
+- `test/progress_rules_test.dart` ? rentang `0?100`, tolak penurunan progres (termasuk `50% ? 40%`).
+- `test/cost_rules_test.dart` ? batas `(progress/100) ? nilai item`, peringatan realisasi `Rp18.000.000` melebihi batas `Rp15.000.000`.
+- `test/model_serialization_test.dart` ? `fromMap`/`toMap` seluruh model utama.
+- `test/local_*_repository_test.dart`, `test/dashboard_repository_test.dart` ? CRUD, aturan bisnis di level repository, persistensi SQLite.
+- `test/widget_test.dart`, `test/local_*_flow_test.dart`, `test/responsive_layout_test.dart` ? form, validasi, navigasi, tampilan kosong/memuat/error, responsif 360?390 px.
+
+## Mengubah Aturan
+
+Aturan bisnis dipusatkan agar mudah diubah saat demo/tanya jawab:
+
+- Ubah rumus/batas biaya di `lib/features/cost_realization/domain/cost_rules.dart` (mis. ubah `progressBudgetLimit` atau kondisi `isOverBudget`).
+- Ubah aturan rentang/penurunan progres di `lib/features/work_items/domain/progress_rules.dart`.
+- Ubah rumus nilai/bobot/progres proyek di `lib/features/dashboard/data/rab_calculations.dart` dan `lib/models/dashboard_models.dart`.
+- Setelah mengubah aturan, jalankan ulang: `flutter test` (dan sesuaikan test yang memang terkait aturan yang diubah).
+
+## Asumsi
+
+- Satu perangkat dipakai untuk akun lokal; data disimpan di SQLite `banguntrack.db` pada perangkat (tanpa backend/sinkronisasi cloud).
+- Bobot item dihitung otomatis dari nilai RAB (`volume ? harga satuan`) dan tidak diinput manual agar konsisten.
+- Progres proyek dihitung dari bobot item ? progres item; item dengan total RAB nol menghasilkan progres 0.
+- Batas realisasi wajar mengikuti progres item (`nilai item ? progres item`); realisasi di atas batas memunculkan peringatan, bukan pemblokiran mutlak, agar pencatatan lapangan tetap bisa disimpan.
+- Foto dokumentasi disimpan sebagai berkas lokal pada perangkat (path disimpan di database).
+- Build release memakai debug signing key bawaan template Flutter (cukup untuk kebutuhan UAS).
+
+## Pengembangan Berikutnya
+
+- Ekspor laporan proyek/RAB/realisasi ke PDF atau Excel.
+- Sinkronisasi data ke server/cloud dan multi-perangkat.
+- Peran pengguna (owner/mandor/admin) dengan hak akses berbeda.
+- Notifikasi pengingat saat progres stagnan atau realisasi mendekati/melebihi batas.
+- Grafik tren progres dan biaya per periode.
+- Backup/restore database lokal.
