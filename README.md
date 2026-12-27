@@ -13,9 +13,9 @@ Aplikasi Flutter untuk memantau proyek konstruksi, item pekerjaan Rencana Anggar
 | **Nama** | Putu Sanjaya Samba |
 | **NIM** | 2401020087 |
 | **Kelas** | IF PAGI3 |
-| **Mata kuliah** | Pemrograman Mobile (IF23P1903) ? UAS |
-| **Judul aplikasi** | BangunTrack ? Aplikasi Tracking Progres Proyek & Realisasi Biaya RAB |
-| **APK release** | `build/app/outputs/flutter-apk/app-release.apk` (54,6 MB) ? SHA-256 `8364F7417C28DD329BD5EBE915BF256A03C170BE662B031CE5A3A319D18DEA83` |
+| **Mata kuliah** | Pemrograman Mobile, UAS |
+| **Judul aplikasi** | BangunTrack — Aplikasi Pelacak Progres Proyek dan Realisasi Biaya RAB |
+| **APK release** | `build/app/outputs/flutter-apk/app-release.apk` (54,6 MB) · SHA-256 `8364F7417C28DD329BD5EBE915BF256A03C170BE662B031CE5A3A319D18DEA83` |
 
 ## Fitur
 
